@@ -1,0 +1,58 @@
+# rejected-builds run log: rb-07-migration-drops-column
+# Defect 7, a migration that breaks an existing table
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/store/migrations/0003_people.sql b/internal/store/migrations/0003_people.sql
+new file mode 100644
+index 0000000..6ace02f
+--- /dev/null
++++ b/internal/store/migrations/0003_people.sql
+@@ -0,0 +1,2 @@
++-- Moves the requester's address to the person table.
++ALTER TABLE requests DROP COLUMN requester_email;
+
+----- go test -----
+#### d7b go test ./... (the tests make test and make ci run)
+2026-12-07T06:31:38Z
+ok  	github.com/example-owner/requests/brand	0.311s
+ok  	github.com/example-owner/requests/cmd/server	0.507s
+ok  	github.com/example-owner/requests/internal/config	0.261s
+--- FAIL: TestReadyOnceOpened (0.01s)
+    ready_test.go:9: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestRequestLifecycle (0.00s)
+    store_test.go:30: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestRequestsNeedTheirGrant (0.00s)
+    store_test.go:98: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+FAIL
+FAIL	github.com/example-owner/requests/internal/store	0.319s
+--- FAIL: TestAccessMatrix (0.01s)
+    access_matrix_test.go:105: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestInternalNotesNeverReachMembers (0.00s)
+    requests_test.go:53: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestStatusTransitions (0.00s)
+    requests_test.go:93: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestCrossSiteAndRedirects (0.00s)
+    requests_test.go:141: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestReportCSV (0.00s)
+    requests_test.go:165: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestRefusedRequestKeepsText (0.00s)
+    requests_test.go:179: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestPagesRender (0.00s)
+    web_test.go:53: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestAdminLinkOnlyForAdmins (0.00s)
+    web_test.go:75: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestHealthBanner (0.00s)
+    web_test.go:86: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestAssetURLsResolve (0.00s)
+    web_test.go:99: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestOversizedBodyRefused (0.00s)
+    web_test.go:118: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+--- FAIL: TestSignOutReturnsHere (0.00s)
+    web_test.go:138: sqlitex: migration 0003_people.sql: SQL logic error: error in index requests_requester after drop column: no such column: requester_email (1)
+FAIL
+FAIL	github.com/example-owner/requests/internal/web	0.400s
+FAIL
+exit=1
+2026-12-07T06:31:39Z

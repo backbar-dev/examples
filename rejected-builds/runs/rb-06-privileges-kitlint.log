@@ -1,0 +1,39 @@
+# rejected-builds run log: rb-06-privileges-kitlint
+# Defect 6, increased privileges, at the app
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/deploy/apps/requests/docker-compose.yml b/deploy/apps/requests/docker-compose.yml
+index 9d75187..8ad746d 100644
+--- a/deploy/apps/requests/docker-compose.yml
++++ b/deploy/apps/requests/docker-compose.yml
+@@ -7,12 +7,14 @@ services:
+     image: ghcr.io/example-owner/requests:main
+     restart: unless-stopped
+     # CIS Docker section 5 hardening. The audit and CI check every line.
+-    user: "65532:65532"
+     cap_drop:
+       - ALL
+     security_opt:
+       - no-new-privileges:true
+-    read_only: true
++    read_only: false
++    privileged: true
++    cap_add:
++      - SYS_ADMIN
+     tmpfs:
+       - /tmp
+     # The deploy writes .env from secrets/apps/requests/.env.sops. It is
+
+----- kitlint all -----
+#### d6 kitlint all (vps-app-kit v0.11.1)
+2026-12-07T06:30:36Z
+deploy/apps/requests/docker-compose.yml: error: compose: service requests: user must be a non-root uid, such as 65532:65532
+deploy/apps/requests/docker-compose.yml: error: compose: service requests: read_only must be true
+deploy/apps/requests/docker-compose.yml: error: compose: service requests: privileged is not allowed: Caddy is the only way in
+deploy/apps/requests/docker-compose.yml: error: compose: service requests: cap_add is not allowed: it widens what the container may do on the host
+kitlint: 4 finding(s)
+exit status 1
+exit=1
+2026-12-07T06:30:38Z

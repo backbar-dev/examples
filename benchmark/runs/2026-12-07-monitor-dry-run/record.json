@@ -1,0 +1,108 @@
+{
+ "schema": "backbar.evidence/1",
+ "id": "benchmark.dry-run.monitor.2026-12-07",
+ "subject": "A dry run of the benchmark script against Monitor's public pages, which measures nothing about the club's apps.",
+ "source": {
+  "kind": "local-run",
+  "name": "k6",
+  "version": "v0.54.0"
+ },
+ "observed_at": "2026-12-07T09:59:11Z",
+ "scope": {
+  "kind": "server",
+  "name": "a development machine",
+  "environment": "local",
+  "traffic": "synthetic"
+ },
+ "release": {
+  "component": "monitor",
+  "version": null,
+  "commit": "04ecc4dc6a9a"
+ },
+ "outcome": "pass",
+ "method": "k6 ramping-vus: 10s warm-up to 5 virtual users, held for 30s, think time 1 to 3 s. A pass needs a failure share under 0.01, a p95 under 500 ms and no failed check. Mix (weight): read monitor/monitor/ (4), read monitor/monitor/services/ (2), read monitor/monitor/costs/ (1), read monitor/api/monitor/v1/summary (3), content monitor/static/app.css (2). Server: a development machine running Monitor locally. Script and profile: benchmark/ in the examples repository.",
+ "freshness": {
+  "historical": true
+ },
+ "evidence": [
+  {
+   "label": "The k6 summary",
+   "url": "https://github.com/backbar-dev/examples/blob/main/benchmark/runs/2026-12-07-monitor-dry-run/summary.json"
+  }
+ ],
+ "topic": "benchmark",
+ "measures": [
+  {
+   "name": "virtual_users",
+   "label": "Concurrent virtual users",
+   "unit": "",
+   "value": 5.0,
+   "status": "measured"
+  },
+  {
+   "name": "requests",
+   "label": "Requests made",
+   "unit": "",
+   "value": 131.0,
+   "status": "measured"
+  },
+  {
+   "name": "requests_per_second",
+   "label": "Requests per second",
+   "unit": "per second",
+   "value": 1.837,
+   "status": "measured"
+  },
+  {
+   "name": "p50_ms",
+   "label": "Response time, median",
+   "unit": "ms",
+   "value": 1.7782,
+   "status": "measured"
+  },
+  {
+   "name": "p95_ms",
+   "label": "Response time, 95th percentile",
+   "unit": "ms",
+   "value": 14.4858,
+   "status": "measured"
+  },
+  {
+   "name": "p99_ms",
+   "label": "Response time, 99th percentile",
+   "unit": "ms",
+   "value": 53.2852,
+   "status": "measured"
+  },
+  {
+   "name": "error_share",
+   "label": "Requests that failed",
+   "unit": "share",
+   "value": 0.0,
+   "status": "measured"
+  },
+  {
+   "name": "correctness_failures",
+   "label": "Answers that failed a correctness check",
+   "unit": "",
+   "value": 0.0,
+   "status": "measured"
+  },
+  {
+   "name": "booking_conflicts",
+   "label": "Bookings refused because the boat was taken",
+   "unit": "",
+   "value": null,
+   "status": "not measured",
+   "reason": "The mix made no contended booking."
+  },
+  {
+   "name": "memory_peak_mib",
+   "label": "Peak memory in use on the server",
+   "unit": "MiB",
+   "value": null,
+   "status": "not measured",
+   "reason": "The server's memory was not sampled during the run."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B: Bookings</title>
+<link rel="stylesheet" href="../shared/sailcloth.css">
+
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+.phone-only { display: none !important; }
+@media (max-width: 700px) {
+  .desk-only { display: none !important; }
+  .phone-only { display: revert !important; }
+  ul.rows.phone-only { display: block !important; }
+  .tabbar.phone-only { display: grid !important; }
+  main.page { padding-bottom: 96px; }
+  h1 { font-size: 1.625rem; }
+  .signin { padding: var(--space-5); border-radius: var(--brand-radius-m); }
+  .signin h1 { font-size: 1.5rem; }
+  .signin-wrap { padding: var(--space-4); }
+  .appbar-in { min-height: 56px; gap: var(--space-3); }
+  .brand b { font-size: var(--text-body); }
+  .day:nth-child(-n+2) { display: none; }
+}
+.signin-row { display: flex; gap: var(--space-6); align-items: flex-start; }
+
+#companion { position: fixed; top: 0; right: 0; bottom: 0; width: var(--sheet-w); z-index: 30; border-left: 2px solid var(--brand-rule);
+  transform: translateX(100%); visibility: hidden; transition: transform var(--brand-dur-med) var(--brand-ease-enter), visibility 0s linear var(--brand-dur-med); }
+body.comp-open #companion { transform: none; visibility: visible; transition: transform var(--brand-dur-med) var(--brand-ease-enter); }
+@media (min-width: 1200px) { body.comp-open .shift { margin-right: var(--sheet-w); } }
+.scrim { display: none; }
+@media (max-width: 1199px) { body.comp-open .scrim { display: block; position: fixed; inset: 0; background: color-mix(in srgb, var(--brand-ink) 40%, transparent); z-index: 25; } }
+.drawer-foot { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--brand-rule); font-size: var(--text-sm); color: var(--brand-muted); }
+.who .lines { display: grid; text-align: left; line-height: 1.25; }
+.who .lines small { font-size: var(--text-sm); opacity: 0.92; }
+.grabber { display: none; }
+@media (max-width: 700px) {
+  #companion { top: auto; left: 0; width: auto; height: 88vh; border-left: 0; border-top: 2px solid var(--brand-rule);
+    border-radius: var(--brand-radius-l) var(--brand-radius-l) 0 0; transform: translateY(100%); }
+  body.comp-open #companion { transform: none; }
+  body.medium #companion { height: 50vh; }
+  body.medium .scrim { display: none !important; }
+  .grabber { display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--brand-edge); margin: var(--space-2) auto 0; border: 0; padding: 0; }
+  .grabber-hit { display: grid; place-items: center; height: 24px; background: none; border: 0; width: 100%; }
+  .drawer-foot { display: none; }
+}
+</style>
+</head>
+<body class="">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M18 6 6 18" />   <path d="m6 6 12 12" /> </symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="20" height="16" x="2" y="4" rx="2" />   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /> </symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />   <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> </symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />   <circle cx="12" cy="7" r="4" /> </symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />   <circle cx="9" cy="7" r="4" />   <path d="M22 21v-2a4 4 0 0 0-3-3.87" />   <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </symbol>
+<symbol id="i-sailboat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" />   <path d="M21 14 10 2 3 14h18Z" />   <path d="M10 2v16" /> </symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M8 2v4" />   <path d="M16 2v4" />   <rect width="18" height="18" x="3" y="4" rx="2" />   <path d="M3 10h18" />   <path d="M8 14h.01" />   <path d="M12 14h.01" />   <path d="M16 14h.01" />   <path d="M8 18h.01" />   <path d="M12 18h.01" />   <path d="M16 18h.01" /> </symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="m9 18 6-6-6-6" /> </symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="m15 18-6-6 6-6" /> </symbol>
+<symbol id="i-key-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />   <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M15 3h6v6" />   <path d="M10 14 21 3" />   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />   <polyline points="16 17 21 12 16 7" />   <line x1="21" x2="9" y1="12" y2="12" /> </symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <circle cx="12" cy="12" r="10" />   <path d="M12 16v-4" />   <path d="M12 8h.01" /> </symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <circle cx="12" cy="12" r="10" />   <path d="m9 12 2 2 4-4" /> </symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <circle cx="12" cy="12" r="10" />   <polyline points="12 6 12 12 16 14" /> </symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /> </symbol>
+<symbol id="i-panel-right-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M15 3v18" />   <path d="m8 9 3 3-3 3" /> </symbol>
+<symbol id="i-panel-right-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M15 3v18" />   <path d="m10 15-3-3 3-3" /> </symbol>
+<symbol id="i-panel-left-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M9 3v18" />   <path d="m16 15-3-3 3-3" /> </symbol>
+<symbol id="i-panel-left-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <rect width="18" height="18" x="3" y="3" rx="2" />   <path d="M9 3v18" />   <path d="m14 9 3 3-3 3" /> </symbol>
+<symbol id="i-circle-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <circle cx="12" cy="12" r="10" />   <path d="M8 12h8" /> </symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /> </symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M5 22h14" />   <path d="M5 2h14" />   <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />   <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M3 12h.01" />   <path d="M3 18h.01" />   <path d="M3 6h.01" />   <path d="M8 12h13" />   <path d="M8 18h13" />   <path d="M8 6h13" /> </symbol>
+<symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />   <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </symbol>
+<symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />   <circle cx="12" cy="12" r="3" /> </symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />   <path d="m21.854 2.147-10.94 10.939" /> </symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">   <path d="m6 9 6 6 6-6" /> </symbol>
+</svg>
+
+<div class="shift"><header class="appbar"><div class="appbar-in">
+<a class="brand" href="#"><b>Bookings</b></a>
+<nav class="appnav desk-only" aria-label="Bookings"><a href="#" aria-current="page">Boats</a><a href="#">Rooms</a><a href="#">My bookings</a></nav>
+<span class="spacer"></span><button class="who" type="button" data-open-companion aria-expanded="false" aria-controls="companion"><span class="avatar" aria-hidden="true">AM</span>
+<span class="lines desk-only"><span>Alex Morgan</span><small>1 new message</small></span><span class="phone-only small">1 new</span></button>
+</div></header><main class="page" id="main">
+<h1>Book a boat</h1>
+<div class="message" role="status"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><p>Your booking of Laser 2 for Saturday morning is confirmed. Bookings has sent a confirmation to your club inbox.</p></div>
+<div class="days" aria-label="Choose a day"><a class="day" href="#"><small>Mon</small><b>7</b></a><a class="day" href="#"><small>Tue</small><b>8</b></a><a class="day" href="#"><small>Wed</small><b>9</b></a><a class="day" href="#"><small>Thu</small><b>10</b></a><a class="day" href="#"><small>Fri</small><b>11</b></a><a class="day" href="#" aria-current="date"><small>Sat</small><b>12</b></a><a class="day" href="#"><small>Sun</small><b>13</b></a></div>
+<p class="lede">Three boats are free on Saturday 12 December in the morning, and four in the afternoon.</p>
+<div class="grid desk-only"><table>
+<thead><tr><th scope="col">Boat</th><th scope="col">Morning<span>8.00 am to 12.30 pm</span></th><th scope="col">Afternoon<span>1.00 pm to 5.30 pm</span></th></tr></thead>
+<tbody><tr><th scope="row">Laser 1<small>Rack 1</small></th><td><span class="slot-taken">Booked</span></td><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 1, afternoon">Book</button></td></tr><tr><th scope="row">Laser 2<small>Rack 2</small></th><td><span class="slot-mine"><svg class="i i-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Your booking</span></td><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 2, afternoon">Book</button></td></tr><tr><th scope="row">Laser 3<small>Rack 3</small></th><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 3, morning">Book</button></td><td><span class="slot-taken">Booked</span></td></tr><tr><th scope="row">Laser 4<small>Rack 4</small></th><td colspan="2"><span class="slot-out"><svg class="i i-sm" aria-hidden="true"><use href="#i-circle-minus"/></svg>Out of service</span> <span class="muted small">A soft spot in the foredeck is waiting for inspection.</span></td></tr><tr><th scope="row">Pacer 11<small>Rack 7, two crew</small></th><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 11, morning">Book</button></td><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 11, afternoon">Book</button></td></tr><tr><th scope="row">Pacer 12<small>Rack 8, two crew</small></th><td><span class="slot-taken">Booked</span></td><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 12, afternoon">Book</button></td></tr><tr><th scope="row">Southerly<small>Keelboat, mooring 3</small></th><td><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Southerly, morning">Book</button></td><td><span class="slot-taken">Booked</span></td></tr></tbody></table></div>
+<p class="phone-only small muted" style="margin-top:var(--space-4)">Mornings run from 8.00 am to 12.30 pm, and afternoons from 1.00 pm to 5.30 pm.</p>
+<ul class="rows phone-only"><li><span class="name">Laser 1</span> <span class="muted small">Rack 1</span><div class="sessions"><span>Morning booked</span><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 1, afternoon">Book the afternoon</button></span></div></li><li><span class="name">Laser 2</span> <span class="muted small">Rack 2</span><div class="sessions"><span><span class="slot-mine"><svg class="i i-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Your booking</span></span><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 2, afternoon">Book the afternoon</button></span></div></li><li><span class="name">Laser 3</span> <span class="muted small">Rack 3</span><div class="sessions"><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Laser 3, morning">Book the morning</button></span><span>Afternoon booked</span></div></li><li><span class="name">Laser 4</span> <span class="muted small">Rack 4</span><div class="sessions"><span style="grid-column:1/-1"><span class="slot-out"><svg class="i i-sm" aria-hidden="true"><use href="#i-circle-minus"/></svg>Out of service</span></span></div></li><li><span class="name">Pacer 11</span> <span class="muted small">Rack 7, two crew</span><div class="sessions"><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 11, morning">Book the morning</button></span><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 11, afternoon">Book the afternoon</button></span></div></li><li><span class="name">Pacer 12</span> <span class="muted small">Rack 8, two crew</span><div class="sessions"><span>Morning booked</span><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Pacer 12, afternoon">Book the afternoon</button></span></div></li><li><span class="name">Southerly</span> <span class="muted small">Keelboat, mooring 3</span><div class="sessions"><span><button class="btn btn-secondary btn-sm" type="button" aria-label="Book Southerly, morning">Book the morning</button></span><span>Afternoon booked</span></div></li></ul>
+</main>
+<footer class="footer"><a href="#">How Bookings was built</a></footer><nav class="tabbar phone-only" aria-label="Bookings">
+<a href="#" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-sailboat"/></svg>Boats</a>
+<a href="#"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg>My bookings</a>
+<a href="#"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Account</a></nav></div><div class="scrim" data-close-companion></div><section class="comp pack-sailcloth" id="companion" aria-labelledby="comp-title" data-closable>
+<button class="grabber-hit phone-only" type="button" aria-label="Resize the panel"><span class="grabber"></span></button>
+<div class="comp-head"><h2 id="comp-title">Your visit</h2><button class="iconbtn" type="button" data-close-companion aria-label="Close this panel"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<div class="comp-tabs" role="tablist" aria-label="Your visit"><button type="button" role="tab" data-tab="identity" aria-selected="false">Identity</button><button type="button" role="tab" data-tab="inbox" aria-selected="false">Inbox <span class="count">1 new</span></button><button type="button" role="tab" data-tab="bonnet" aria-selected="true">Under the bonnet</button></div>
+<div class="comp-body"><div role="tabpanel" data-panel="identity" hidden><p>You are at the club as Alex Morgan, a member.</p>
+<ul class="people"><li><span class="avatar av-alex" aria-hidden="true">AM</span><span>Alex Morgan<span class="role">Member</span></span><span class="state-ok"><svg class="i i-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Signed in</span></li><li><span class="avatar av-jamie" aria-hidden="true">JC</span><span>Jamie Chen<span class="role">Volunteer</span></span><button class="btn btn-secondary btn-sm" type="button">Sign in as Jamie</button></li><li><span class="avatar av-taylor" aria-hidden="true">TR</span><span>Taylor Reid<span class="role">Club administrator</span></span><button class="btn btn-secondary btn-sm" type="button">Sign in as Taylor</button></li></ul>
+<p class="small muted">When you choose another member, Interlock sends that member a new sign-in code. Anything you have done as Alex stays with Alex.</p>
+<p class="small">The club keeps your visit until Monday 14 December. <a href="#">Start the visit again</a></p></div><div role="tabpanel" data-panel="inbox" hidden><p class="small muted">Alex's inbox holds three messages, and one is new.</p><ul class="mail"><li class="new"><time>10.51 am</time><a href="#" style="color:inherit;text-decoration:none"><span class="from">Bookings <span class="newmark">New</span></span><span class="subj">Your booking: Laser 2, Saturday 12 December, morning</span></a></li><li class=""><time>10.48 am</time><a href="#" style="color:inherit;text-decoration:none"><span class="from">Requests </span><span class="subj">Jamie Chen has picked up your request about Laser 4</span></a></li><li class=""><time>10.42 am</time><a href="#" style="color:inherit;text-decoration:none"><span class="from">Sign-in </span><span class="subj">Your sign-in code for South Bay Sailing Club</span></a></li></ul></div><div role="tabpanel" data-panel="bonnet"><p>Bookings saved Alex's booking of Laser 2 for Saturday morning, after checking that nobody else held that session.</p><p>Bookings then sent a confirmation, which reached this inbox over the same SMTP path as the sign-in code.</p><p>If you sign in as Jamie, Bookings will refuse to cancel Alex's booking, because only the member who made a booking or the club administrator may cancel it.</p><ul class="links"><li><a href="#">The rule that decides who may cancel a booking</a></li><li><a href="#">How Bookings was built</a></li><li><a href="#">How long the server took to answer, in Observatory</a></li></ul></div></div>
+<div class="drawer-foot">The Front desk shows this panel from its own address, frontdesk.backbar.run.</div>
+</section>
+<script src="../shared/proto.js"></script>
+</body>
+</html>

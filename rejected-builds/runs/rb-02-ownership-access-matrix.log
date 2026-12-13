@@ -1,0 +1,62 @@
+# rejected-builds run log: rb-02-ownership-access-matrix
+# Defect 2, broken record ownership
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/store/requests.go b/internal/store/requests.go
+index 73d36d4..9e33a57 100644
+--- a/internal/store/requests.go
++++ b/internal/store/requests.go
+@@ -180,9 +180,11 @@ func (s *Store) Requests(ctx context.Context, scope ownership.Scope, f ListFilte
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	_ = cond
++	args = nil
+ 	q := `SELECT ` + requestCols + `,
+ 		(SELECT count(*) FROM request_events e WHERE e.request_id = requests.id AND e.kind = 'comment')
+-		FROM requests WHERE ` + cond
++		FROM requests WHERE 1=1`
+ 	if len(f.Statuses) > 0 {
+ 		q += ` AND status IN (?` + strings.Repeat(`, ?`, len(f.Statuses)-1) + `)`
+ 		for _, st := range f.Statuses {
+
+----- go test -----
+#### d2
+2026-12-07T06:27:31Z
+ok  	github.com/example-owner/requests/brand	0.139s
+ok  	github.com/example-owner/requests/cmd/server	0.597s
+ok  	github.com/example-owner/requests/internal/config	0.061s
+ok  	github.com/example-owner/requests/internal/store	0.445s
+--- FAIL: TestAccessMatrix (0.07s)
+    --- FAIL: TestAccessMatrix/request.list (0.02s)
+        --- FAIL: TestAccessMatrix/request.list/owner (0.00s)
+            run.go:538: access matrix: `request.list` by owner answered 200 with a record of admin's in requests, which owner may not see
+            run.go:538: access matrix: `request.list` by owner answered 200 with a record of peer's in requests, which owner may not see
+            run.go:540: access matrix: `request.list` by owner as an htmx request answered 200 with a record of peer's in requests, which owner may not see
+            run.go:540: access matrix: `request.list` by owner as an htmx request answered 200 with a record of admin's in requests, which owner may not see
+        --- FAIL: TestAccessMatrix/request.list/peer (0.00s)
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of admin's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of owner's in requests, which peer may not see
+            run.go:538: access matrix: `request.list` by peer answered 200 with a record of admin's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of admin's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of admin's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+            run.go:540: access matrix: `request.list` by peer as an htmx request answered 200 with a record of owner's in requests, which peer may not see
+FAIL
+FAIL	github.com/example-owner/requests/internal/web	0.957s
+FAIL
+exit=1
+2026-12-07T06:27:33Z

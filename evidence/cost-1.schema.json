@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backbar.cost/1",
+  "title": "One line of one month's costs",
+  "description": "One cost line for one month, taken from an invoice or a provider's billing. A line nobody has entered is not recorded, with a null amount and a reason, so that no page totals it as nothing. validate.py enforces the rules a schema cannot express.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "period",
+    "line",
+    "ledger",
+    "subject",
+    "status",
+    "amount",
+    "currency",
+    "basis",
+    "observed_at",
+    "source",
+    "method",
+    "evidence",
+    "freshness"
+  ],
+  "properties": {
+    "schema": {
+      "const": "backbar.cost/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,119}$"
+    },
+    "period": {
+      "description": "The month the cost belongs to.",
+      "type": "string",
+      "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$"
+    },
+    "line": {
+      "enum": [
+        "vps",
+        "backup-storage",
+        "email",
+        "domain",
+        "monitoring",
+        "drill-infrastructure",
+        "ci",
+        "backbar"
+      ]
+    },
+    "ledger": {
+      "description": "ordinary: what running the club costs. demonstration: the extra spent on testing it in public (drill and benchmark servers).",
+      "enum": [
+        "ordinary",
+        "demonstration"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "not recorded"
+      ]
+    },
+    "amount": {
+      "description": "In the invoice's currency, before any conversion. Null when not recorded.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$"
+    },
+    "basis": {
+      "description": "invoice: the month's invoice line. billing: the provider's billing data for the month to date (such as a cost report), or a spend ledger. list-price: the provider's published price, not a charge, cited with its page. usage: metered billing for the month. amortised: a yearly charge divided by twelve. no cost: free software.",
+      "enum": [
+        "invoice",
+        "billing",
+        "list-price",
+        "usage",
+        "amortised",
+        "no cost",
+        "not recorded"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 10
+    },
+    "observed_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "invoice",
+            "provider-billing",
+            "price-list",
+            "usage",
+            "registrar",
+            "licence",
+            "ledger",
+            "none"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "method": {
+      "type": "string",
+      "minLength": 3
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https://|evidence/|sessions/|rejected-builds/)"
+          },
+          "withheld": {
+            "type": "string",
+            "minLength": 3
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "freshness": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "limit_seconds"
+          ],
+          "properties": {
+            "limit_seconds": {
+              "type": "integer",
+              "minimum": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "historical"
+          ],
+          "properties": {
+            "historical": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "supersedes": {
+      "type": "string"
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "field",
+          "was",
+          "now",
+          "because"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date"
+          },
+          "field": {
+            "type": "string"
+          },
+          "was": {},
+          "now": {},
+          "because": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  }
+}

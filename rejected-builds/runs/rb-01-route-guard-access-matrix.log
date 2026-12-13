@@ -1,0 +1,40 @@
+# rejected-builds run log: rb-01-route-guard-access-matrix
+# Defect 1, missing authorisation on a route
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/web/server.go b/internal/web/server.go
+index 9863d6c..f0a34c2 100644
+--- a/internal/web/server.go
++++ b/internal/web/server.go
+@@ -147,7 +147,7 @@ func (s *Server) Routes() *router.Router {
+ 	rt.HandleFunc("GET /admin/requests/{id}", access.Role(AdminRole), s.staffRequest)
+ 	rt.HandleFunc("POST /admin/requests/{id}/triage", access.Role(AdminRole), s.triage)
+ 	rt.HandleFunc("POST /admin/requests/{id}/notes", access.Role(AdminRole), s.addNote)
+-	rt.HandleFunc("GET /admin/report", access.Role(AdminRole), s.report)
++	rt.HandleFunc("GET /admin/report", access.Role("user"), s.report)
+ 	rt.HandleFunc("GET /admin/report.csv", access.Role(AdminRole), s.reportCSV)
+ 
+ 	s.devRoutes(rt)
+
+----- go test -----
+#### d1
+2026-12-07T06:27:25Z
+ok  	github.com/example-owner/requests/brand	0.286s
+ok  	github.com/example-owner/requests/cmd/server	0.537s
+ok  	github.com/example-owner/requests/internal/config	0.291s
+ok  	github.com/example-owner/requests/internal/store	0.362s
+--- FAIL: TestAccessMatrix (0.07s)
+    --- FAIL: TestAccessMatrix/request.report (0.01s)
+        --- FAIL: TestAccessMatrix/request.report/owner (0.00s)
+            run.go:535: access matrix: `request.report` by owner was allowed (200); the matrix says no
+        --- FAIL: TestAccessMatrix/request.report/peer (0.00s)
+            run.go:535: access matrix: `request.report` by peer was allowed (200); the matrix says no
+--- FAIL: TestPagesRender (0.00s)
+    web_test.go:69: /admin/report as "user": 200, want 403 containing "You do not have access to this page"
+FAIL
+FAIL	github.com/example-owner/requests/internal/web	0.476s
+FAIL
+exit=1
+2026-12-07T06:27:27Z

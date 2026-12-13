@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companion options</title>
+<link rel="stylesheet" href="shared/sailcloth.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+body { background: var(--brand-ground); }
+.wrap { padding: var(--space-6) clamp(16px, 3vw, 32px) var(--space-8); max-width: 110rem; }
+h1 { font-size: var(--text-2xl); }
+.lede { max-width: var(--measure); }
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-6); }
+.opt h2 { font-size: var(--text-xl); }
+.opt h2 span { color: var(--brand-primary); }
+.opt dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.opt dt { font-weight: 700; }
+.opt dd { margin: 0; }
+section.row { margin-top: var(--space-7); }
+section.row > h2 { font-size: var(--text-lg); font-family: var(--brand-font-body); font-weight: 700; letter-spacing: 0; }
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-3); }
+.cells.phone { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+figure { margin: 0; }
+figure a { display: block; border: 2px solid var(--brand-rule); border-radius: var(--brand-radius-s); overflow: hidden; background: var(--brand-surface); }
+figure img { display: block; width: 100%; height: auto; }
+.cells.phone figure a { max-width: 260px; }
+figcaption { font-size: var(--text-sm); margin-top: var(--space-2); }
+figcaption b { color: var(--brand-primary); }
+.pair { display: flex; gap: var(--space-3); }
+.pair figure { flex: 1; }
+@media (max-width: 900px) { .opts, .cells, .cells.phone { grid-template-columns: 1fr; } .cells.phone figure a { max-width: 240px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>The demonstration companion</h1>
+<p class="lede">The owner chose option A on 7 December 2026. Its pictures now show the refined design: the address bar follows the app, the phone keeps one thin bar above the app, and the club's text wordmark replaces the flag. Options B and C are kept for the record. Each option is shown at the moment a sign-in code arrives, and in Bookings with the companion closed and open, at 1440 by 900 and at 390 by 844. Each picture opens the working prototype. All wording is draft, and companion.md lists every string for approval.</p>
+
+<div class="opts">
+<div class="opt"><h2><span>A.</span> The desk beside the club, chosen</h2>
+<dl><dt>What it is</dt><dd>The Front desk owns the page. Your visit sits in a column on the left, and the app or Interlock's sign-in page runs in a frame beside it.</dd>
+<dt>Security</dt><dd>Every app and Interlock must allow the Front desk, and only the Front desk, to frame them.</dd>
+<dt>As refined</dt><dd>Each framed page reports its path to the Front desk, which keeps its own address in step (frontdesk.backbar.run/bookings/…), so Back, refresh and shared links work. On a phone the visit folds to one 44 px bar, and a code's arrival slides a notice down above the frame rather than over the field.</dd><dt>Limit</dt><dd>The address bar shows the Front desk's origin, so the line above the frame names the app.</dd></dl></div>
+<div class="opt"><h2><span>B.</span> For the record: A drawer from the app's own name</h2>
+<dl><dt>What it is</dt><dd>The member's name in each app's bar opens a side sheet (a bottom sheet on phones). On Interlock's code page the sheet is already open beside the field.</dd>
+<dt>Security</dt><dd>Circuit draws only the sheet's edge. Its contents are a frame served by the Front desk, which no app's script can read.</dd>
+<dt>Main weakness</dt><dd>Every app carries a frame and a companion setting, and the sheet covers part of the page below 1200 px.</dd></dl></div>
+<div class="opt"><h2><span>C.</span> For the record: The inbox on the code page, the desk in its own tab</h2>
+<dl><dt>What it is</dt><dd>Interlock's code page sets the inbox beside the field as part of its own layout. In the apps, your visit is the Front desk's own page, opened in a separate tab or window.</dd>
+<dt>Security</dt><dd>No page frames another. The inbox on the code page comes from an allowlisted route on Interlock's own address.</dd>
+<dt>Main weakness</dt><dd>In the apps, the companion is beside the app only if the visitor arranges the windows, and a new message goes unnoticed.</dd></dl></div>
+</div>
+
+<section class="row"><h2>A sign-in code has arrived, at 1440 by 900</h2><div class="cells">
+<figure><a href="a/signin.html"><img src="shots/a-signin-desktop.png" alt="Option A: the visit column on the left shows the code; Interlock's page is framed on the right." loading="lazy"></a><figcaption><b>A.</b> The inbox opens itself in the desk column; the address bar keeps the path the visitor asked for while Interlock runs in the frame.</figcaption></figure>
+<figure><a href="b/signin.html"><img src="shots/b-signin-desktop.png" alt="Option B: Interlock's code page with the visit sheet docked open on the right." loading="lazy"></a><figcaption><b>B.</b> The sheet is docked open beside the code field.</figcaption></figure>
+<figure><a href="c/signin.html"><img src="shots/c-signin-desktop.png" alt="Option C: Interlock's code page with the inbox as a second column of the page." loading="lazy"></a><figcaption><b>C.</b> The inbox is a second column of Interlock's page.</figcaption></figure>
+</div></section>
+
+<section class="row"><h2>A sign-in code has arrived, at 390 by 844</h2><div class="cells phone">
+<figure><a href="a/signin.html"><img src="shots/a-signin-phone.png" alt="Option A on a phone: a strip with the code above the framed sign-in page." loading="lazy"></a><figcaption><b>A.</b> A notice slides down under the thin bar and pushes the frame down, so the field stays in view.</figcaption></figure>
+<figure><a href="b/signin.html"><img src="shots/b-signin-phone.png" alt="Option B on a phone: a half-height sheet with the code below the field." loading="lazy"></a><figcaption><b>B.</b> A half-height sheet holds the code below the field.</figcaption></figure>
+<figure><a href="c/signin.html"><img src="shots/c-signin-phone.png" alt="Option C on a phone: the code sits in a tinted block directly above the field." loading="lazy"></a><figcaption><b>C.</b> The code sits directly above the field.</figcaption></figure>
+</div></section>
+
+<section class="row"><h2>Bookings with the companion closed, at 1440 by 900</h2><div class="cells">
+<figure><a href="a/bookings.html"><img src="shots/a-bookings-closed-desktop.png" alt="Option A closed: a narrow rail on the left." loading="lazy"></a><figcaption><b>A.</b> The column folds to a rail.</figcaption></figure>
+<figure><a href="b/bookings.html"><img src="shots/b-bookings-closed-desktop.png" alt="Option B closed: Bookings as it is, with the name in the bar." loading="lazy"></a><figcaption><b>B.</b> Only the name in the bar, with its new-message count.</figcaption></figure>
+<figure><a href="c/bookings.html"><img src="shots/c-bookings-closed-desktop.png" alt="Option C closed: Bookings as it is." loading="lazy"></a><figcaption><b>C.</b> Nothing is added beyond a menu item and a footer link.</figcaption></figure>
+</div></section>
+
+<section class="row"><h2>Bookings with the companion open, at 1440 by 900</h2><div class="cells">
+<figure><a href="a/bookings.html#open"><img src="shots/a-bookings-open-desktop.png" alt="Option A open: the visit column beside framed Bookings." loading="lazy"></a><figcaption><b>A.</b> The column beside the framed app.</figcaption></figure>
+<figure><a href="b/bookings.html#open"><img src="shots/b-bookings-open-desktop.png" alt="Option B open: the side sheet beside Bookings, which moves left to make room." loading="lazy"></a><figcaption><b>B.</b> The sheet sits beside the page, which moves over to make room.</figcaption></figure>
+<figure><a href="c/two-windows.html"><img src="shots/c-bookings-open-desktop.png" alt="Option C open: two browser windows, Bookings and the Front desk, side by side." loading="lazy"></a><figcaption><b>C.</b> The Front desk in its own narrow window.</figcaption></figure>
+</div></section>
+
+<section class="row"><h2>Bookings at 390 by 844, closed and open</h2><div class="cells phone">
+<div class="pair"><figure><a href="a/bookings.html"><img src="shots/a-bookings-closed-phone.png" alt="Option A on a phone, closed." loading="lazy"></a><figcaption><b>A.</b> Closed</figcaption></figure><figure><a href="a/bookings.html#open"><img src="shots/a-bookings-open-phone.png" alt="Option A on a phone, open." loading="lazy"></a><figcaption><b>A.</b> Pulled down</figcaption></figure></div>
+<div class="pair"><figure><a href="b/bookings.html"><img src="shots/b-bookings-closed-phone.png" alt="Option B on a phone, closed." loading="lazy"></a><figcaption><b>B.</b> Closed</figcaption></figure><figure><a href="b/bookings.html#open"><img src="shots/b-bookings-open-phone.png" alt="Option B on a phone, open as a tall sheet." loading="lazy"></a><figcaption><b>B.</b> Open</figcaption></figure></div>
+<div class="pair"><figure><a href="c/bookings.html"><img src="shots/c-bookings-closed-phone.png" alt="Option C on a phone, closed." loading="lazy"></a><figcaption><b>C.</b> Closed</figcaption></figure><figure><a href="c/desk.html"><img src="shots/c-bookings-open-phone.png" alt="Option C on a phone: the Front desk in its own tab." loading="lazy"></a><figcaption><b>C.</b> Its own tab</figcaption></figure></div>
+</div></section>
+
+<section class="row"><h2>A staff app in Chartroom, with the companion open, at 1440 by 900</h2><div class="cells">
+<figure><a href="a/requests.html#open"><img src="shots/a-requests-open-desktop.png" alt="Option A beside Requests in Chartroom." loading="lazy"></a><figcaption><b>A.</b> The companion keeps the club's Sailcloth beside a Chartroom app.</figcaption></figure>
+<figure><a href="b/requests.html#open"><img src="shots/b-requests-open-desktop.png" alt="Option B over Requests in Chartroom." loading="lazy"></a><figcaption><b>B.</b> The sheet's contents stay in Sailcloth, because the Front desk draws them.</figcaption></figure>
+<figure><a href="c/two-windows-requests.html"><img src="shots/c-requests-open-desktop.png" alt="Option C: Requests and the Front desk in two windows." loading="lazy"></a><figcaption><b>C.</b> Two windows, each in its own pack.</figcaption></figure>
+</div></section>
+</div>
+</body>
+</html>

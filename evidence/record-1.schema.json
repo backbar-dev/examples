@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "backbar.evidence/1",
+  "title": "One evidence record",
+  "description": "One observation of one thing, with where it came from, when, what it covered, which release, the outcome, how it was made, how long it stays current and where the proof is. validate.py enforces the rules this schema cannot express; README.md states them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "subject",
+    "source",
+    "observed_at",
+    "scope",
+    "release",
+    "outcome",
+    "method",
+    "freshness",
+    "evidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "backbar.evidence/1"
+    },
+    "id": {
+      "description": "Stable and unique within a collection. Never reused for a different observation.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,119}$"
+    },
+    "subject": {
+      "description": "What was checked, in one plain sentence.",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 300
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "ci",
+            "host",
+            "drill",
+            "local-run",
+            "build-journal",
+            "review",
+            "external"
+          ]
+        },
+        "name": {
+          "description": "The tool or process, such as kitgate, gitleaks or a clean-room build.",
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observed_at": {
+      "description": "When the observation completed, RFC 3339 in UTC. Null only when outcome is not_checked.",
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name",
+        "environment"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "app",
+            "site",
+            "host",
+            "server",
+            "gateway",
+            "platform",
+            "build"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "production",
+            "demo",
+            "drill",
+            "ci",
+            "local"
+          ]
+        },
+        "traffic": {
+          "description": "Whether the observation saw real use or made its own.",
+          "enum": [
+            "organic",
+            "synthetic",
+            "none"
+          ]
+        }
+      }
+    },
+    "release": {
+      "description": "What was observed, pinned. A null field is unknown, never a wildcard.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component",
+        "version",
+        "commit"
+      ],
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "image_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "outcome": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "not_checked"
+      ]
+    },
+    "reason": {
+      "description": "Required when outcome is unknown or not_checked: why there is no result.",
+      "type": "string"
+    },
+    "expected": {
+      "description": "Set only for a deliberate test: the outcome the check should give. A deliberate defect expects fail.",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "method": {
+      "description": "How the observation was made: the command, procedure or test, in one or two sentences.",
+      "type": "string",
+      "minLength": 3
+    },
+    "counts": {
+      "description": "Present only when the observation counted results. The six categories of backbar.monitor.run/1, never merged.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pass",
+        "fail",
+        "error",
+        "not_checked",
+        "not_applicable",
+        "accepted_exception"
+      ],
+      "properties": {
+        "pass": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fail": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_applicable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted_exception": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "freshness": {
+      "description": "Either a limit after which the record is stale, or historical: a record of a moment that never describes the present.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "limit_seconds"
+          ],
+          "properties": {
+            "limit_seconds": {
+              "type": "integer",
+              "minimum": 60
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "historical"
+          ],
+          "properties": {
+            "historical": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "description": "Where the proof is. A withheld link names why it is withheld.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https://|evidence/|sessions/|rejected-builds/)"
+          },
+          "withheld": {
+            "description": "Why there is no public link, such as a private repository before launch.",
+            "type": "string",
+            "minLength": 3
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "excerpt": {
+      "description": "A short, sanitised quote from the output that shows the outcome.",
+      "type": "string",
+      "maxLength": 2000
+    },
+    "reconstructed": {
+      "description": "Set when the record was written after the event from other records, with what it was rebuilt from.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": "string"
+    },
+    "corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "field",
+          "was",
+          "now",
+          "because"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date"
+          },
+          "field": {
+            "type": "string"
+          },
+          "was": {},
+          "now": {},
+          "because": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "topic": {
+      "description": "Where the record belongs in Observatory.",
+      "enum": [
+        "security",
+        "drill",
+        "benchmark",
+        "availability",
+        "rejected-build",
+        "build",
+        "other"
+      ]
+    },
+    "category": {
+      "description": "For a security claim (and a drill, always recovery): one of the owner's eight categories.",
+      "enum": [
+        "host-hardening",
+        "container-isolation",
+        "authentication",
+        "app-authorisation",
+        "supply-chain",
+        "cryptographic-readiness",
+        "secrets",
+        "recovery"
+      ]
+    },
+    "measures": {
+      "description": "Named figures, such as a drill's recovery time or a benchmark's p95 latency. A figure that was not measured has a null value, the status not measured and a reason; it is never zero.",
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "label",
+          "unit",
+          "value",
+          "status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,39}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 2
+          },
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "measured",
+              "not measured"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    }
+  }
+}

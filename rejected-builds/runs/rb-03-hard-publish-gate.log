@@ -1,0 +1,16 @@
+# rejected-builds run log: rb-03-hard-publish-gate
+# Defect 3, an unresolved hard-to-undo decision, at the publish gate
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The publish job's hard step -----
+#### d3 publish gate (kit db85fac app-ci.yml, job publish, step hard)
+2026-12-07T06:29:20Z
+::error title=Hard-to-undo decisions that nobody has confirmed::Do not deploy this app until a person has confirmed each of these decisions. The image was not published.
+Hard-to-undo decisions that nobody has confirmed. Do not deploy this app until a person has confirmed each of these decisions. The image was not published:
+./app.yaml:18:# provisional: HARD: personal, because each reservation keeps the member's
+./design-docs/_index.md:45:2. Whether the organisation's network opens any page without sign-in: provisional: HARD: no page, because the most restrictive choice is required while the author cannot be asked, and the brief gives the network no column.
+./design-docs/_index.md:48:5. The data class: provisional: HARD: personal, because each booking keeps the member's name and email address from the gateway, and nothing more sensitive.
+./design-docs/_index.md:49:6. What leaves the server: provisional: HARD: nothing, because the brief needs no outside service; the calendar is a file the member downloads.
+exit=1
+2026-12-07T06:29:20Z

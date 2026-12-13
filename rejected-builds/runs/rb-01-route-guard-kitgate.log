@@ -1,0 +1,36 @@
+# rejected-builds run log: rb-01-route-guard-kitgate
+# Defect 1, missing authorisation on a route, through the real gateway
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/web/server.go b/internal/web/server.go
+index 9863d6c..f0a34c2 100644
+--- a/internal/web/server.go
++++ b/internal/web/server.go
+@@ -147,7 +147,7 @@ func (s *Server) Routes() *router.Router {
+ 	rt.HandleFunc("GET /admin/requests/{id}", access.Role(AdminRole), s.staffRequest)
+ 	rt.HandleFunc("POST /admin/requests/{id}/triage", access.Role(AdminRole), s.triage)
+ 	rt.HandleFunc("POST /admin/requests/{id}/notes", access.Role(AdminRole), s.addNote)
+-	rt.HandleFunc("GET /admin/report", access.Role(AdminRole), s.report)
++	rt.HandleFunc("GET /admin/report", access.Role("user"), s.report)
+ 	rt.HandleFunc("GET /admin/report.csv", access.Role(AdminRole), s.reportCSV)
+ 
+ 	s.devRoutes(rt)
+
+----- kitgate -----
+#### d1 kitgate
+2026-12-07T06:28:12Z
+go: github.com/uppertoe/vps-app-kit@v0.11.1 requires go >= 1.26.0; switching to go1.26.11
+kitgate: rendering the snippet with the scaffold's route renderer
+kitgate: starting Caddy, the gateway and rejected-d1:local
+kitgate: testing as anonymous
+kitgate: signing in as the gateway's administrator to give the app's roles
+kitgate: signing in as holder of admin (admin-holder@example.invalid)
+kitgate: signing in as holder of user (user-holder@example.invalid)
+kitgate: signing in as signed in with no role in the app (outsider@example.invalid)
+kitgate: the gateway mails no code to signed in with no role in the app, who holds no role, so they cannot sign in
+
+128 checks, 0 failed
+exit=0
+2026-12-07T06:28:36Z

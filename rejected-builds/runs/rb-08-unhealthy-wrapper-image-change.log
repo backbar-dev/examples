@@ -1,0 +1,33 @@
+# rejected-builds run log: rb-08-unhealthy-wrapper-image-change
+# Defect 8, an unhealthy release with a changed image, on the merged deploy wrapper
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- test_vps_deploy.sh -----
+#### vps-base-template main 173f9da: ansible/roles/deploy-user/files/test_vps_deploy.sh in ubuntu:24.04 (the Deploy Wrapper CI job's command)
+2026-12-07T06:32:34Z
+debconf: delaying package configuration, since apt-utils is not installed
+ok: a clean checkout deploys, is probed and is recorded
+ok: core.worktree in the deploy-owned config is refused
+ok: a clean filter in the deploy-owned config is refused before any index refresh
+ok: .git/info/attributes is refused
+ok: a linked .git is refused
+ok: compose and docker variables in .env are refused; a benign value passes
+ok: an untracked hook is refused
+ok: a rewind is refused unless --allow-rewind is passed
+ok: --rollback is refused in checkout mode
+ok: a failed probe exits non-zero after the housekeeping, with the deploy live, recorded and the alert saying why
+ok: a deploy waits for the heavy-operation lock, alerts when the wait runs out, and never waits for its own holder
+ok: a release whose probes pass is live, recorded and not held
+ok: probes fail with no image or hook changed: rolled back, re-probed, recorded, held and announced once
+ok: --auto skips the held commit
+ok: probes fail after an image changed: not rolled back, and the alert says why
+ok: probes fail after a hook changed: not rolled back, and the alert says why
+ok: probes fail with rollback switched off: not rolled back, and the alert says why
+ok: a redeploy of the live commit whose probes fail stays, and the alert says why
+ok: a rollback whose probes fail stays, with the reason in the alert
+ok: a switch back that fails is announced, with the deploy live
+ok: a scaffold move alerts only when a person is needed, and is logged otherwise (deploy and weekly check)
+all vps-deploy checks passed
+exit=0
+2026-12-07T06:33:14Z

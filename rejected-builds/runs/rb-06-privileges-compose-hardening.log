@@ -1,0 +1,53 @@
+# rejected-builds run log: rb-06-privileges-compose-hardening
+# Defect 6, increased privileges, at the server
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/deploy/apps/requests/docker-compose.yml b/deploy/apps/requests/docker-compose.yml
+index 9d75187..8ad746d 100644
+--- a/deploy/apps/requests/docker-compose.yml
++++ b/deploy/apps/requests/docker-compose.yml
+@@ -7,12 +7,14 @@ services:
+     image: ghcr.io/example-owner/requests:main
+     restart: unless-stopped
+     # CIS Docker section 5 hardening. The audit and CI check every line.
+-    user: "65532:65532"
+     cap_drop:
+       - ALL
+     security_opt:
+       - no-new-privileges:true
+-    read_only: true
++    read_only: false
++    privileged: true
++    cap_add:
++      - SYS_ADMIN
+     tmpfs:
+       - /tmp
+     # The deploy writes .env from secrets/apps/requests/.env.sops. It is
+
+----- check-compose-hardening.py -----
+#### d6 check-compose-hardening.py (vps-base-template main 173f9da) --compose-config
+2026-12-07T06:30:48Z
+[INFO] auditing 1 services declared in d6-config.json
+[NOTE] requests-requests-1: its compose file sets no user: and the image is not present locally, so the image USER cannot be read; declare user: in the compose file
+[WARN] requests-requests-1: 5.4 not privileged
+[PASS] requests-requests-1: 5.3 cap_drop ALL
+[PASS] requests-requests-1: 5.25 no-new-privileges
+[WARN] requests-requests-1: 5.12 read-only rootfs
+[PASS] requests-requests-1: 5.10 memory limit
+[PASS] requests-requests-1: 5.28 pids limit
+[WARN] requests-requests-1: 5.x non-root user (and not a reserved host uid)
+[PASS] requests-requests-1: 5.26 healthcheck
+[PASS] requests-requests-1: 5.31 no docker.sock / sensitive host mounts
+[WARN] requests-requests-1: 5.3 minimal cap_add (allowlist)
+[PASS] requests-requests-1: 5.9 no host network namespace
+[PASS] requests-requests-1: 5.21-5.22 default seccomp and AppArmor confinement
+[PASS] requests-requests-1: 5.16-5.20 no host user, PID, IPC or UTS namespace
+[PASS] requests-requests-1: scaffold app: placed in a memory tier (vps*.slice)
+[PASS] requests-requests-1: scaffold app: sole app on its proxy networks
+[PASS] requests-requests-1: scaffold app: sole app on its internal networks
+
+Summary: 12 pass, 4 warn, 0 excepted
+exit=1
+2026-12-07T06:30:49Z

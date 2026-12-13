@@ -1,0 +1,28 @@
+# rejected-builds run log: rb-04-egress-declaration-enforced
+# Defect 4, a declared outbound host the server has not granted, with enforcement on
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/app.yaml b/app.yaml
+index 71cab07..9ec3286 100644
+--- a/app.yaml
++++ b/app.yaml
+@@ -29,7 +29,10 @@ health_attestation: compliance/health-attestation.md
+ #   - host: api.anthropic.com
+ #     purpose: Drafts a summary of each note
+ #     data: The note's text
+-outbound: []
++outbound:
++  - host: tracker.example.net
++    purpose: Counts page views
++    data: The page address and the time
+ 
+ # Uncomment when the app sends email through SES.
+ # email:
+
+----- check-app-declarations.py -----
+#### egress_enforced: true
+2026-12-07T06:31:03Z
+check-app-declarations: refused: requests: The new image sends information to hosts that apps/requests has no scaffold-egress marker listing: tracker.example.net.
+exit=1

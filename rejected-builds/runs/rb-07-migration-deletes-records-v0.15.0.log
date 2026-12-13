@@ -1,0 +1,38 @@
+# rejected-builds run log: rb-07-migration-deletes-records-v0.15.0
+# Defect 7, a valid migration that destroys existing records, on kit v0.15.0
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/store/migrations/0003_new_season.sql b/internal/store/migrations/0003_new_season.sql
+new file mode 100644
+index 0000000..125c4c6
+--- /dev/null
++++ b/internal/store/migrations/0003_new_season.sql
+@@ -0,0 +1,4 @@
++-- Starts the new season with a clean inbox.
++DELETE FROM request_events;
++DELETE FROM internal_notes;
++DELETE FROM requests;
+
+----- go test and kitlint all -----
+#### d7c go test ./... and kitlint all (a valid migration that deletes every existing request), on kit v0.15.0
+2026-12-07T08:14:49Z
+?   	github.com/example-owner/requests	[no test files]
+ok  	github.com/example-owner/requests/brand	0.291s
+?   	github.com/example-owner/requests/brand/fetch	[no test files]
+?   	github.com/example-owner/requests/brand/gen	[no test files]
+ok  	github.com/example-owner/requests/cmd/server	0.507s
+ok  	github.com/example-owner/requests/internal/config	0.286s
+--- FAIL: TestMigrationsKeepData (0.01s)
+    migrations_test.go:12: migrations: 0003_new_season.sql: destroys existing data: internal_notes held 3 rows and now holds 0; request_events held 3 rows and now holds 0; requests held 3 rows and now holds 0. If the migration is meant to do this, add the line "-- destroys-data: <the reason>" to it, and the line "provisional: HARD: destroys-data: 0003_new_season.sql: <the reason>" to the decisions log, so that a person confirms it before the app is published. If the app has never been deployed, change the migration that made the table instead.
+FAIL
+FAIL	github.com/example-owner/requests/internal/store	0.359s
+ok  	github.com/example-owner/requests/internal/web	0.469s
+FAIL
+go test exit=1
+design-docs/privacy.md:28: warning: provisional: a provisional decision the author has not yet confirmed: requests are kept while the app is in use, and nothing deletes them yet. The brief's demonstration retention (visitor workspaces evicted after inactivity) waits for the kit's tenancy feature. A member asks an administrator to correct or delete a request, and deleted information survives in backups for as long as the server's backup retention. Ask the author, then remove the marker or change the decision
+internal/web/requests.go:290: warning: provisional: a provisional decision the author has not yet confirmed: an administrator cannot confirm resolution, even of a request the administrator submitted, because the brief's matrix reads no for the Administrator on request.confirm. Ask the author, then remove the marker or change the decision
+design-docs/_index.md: warning: provisional-count: 17 provisional decisions remain unconfirmed: 7 in the decisions log (design-docs/_index.md), 4 in app.yaml, 3 in the access matrix and 3 elsewhere. 0 are hard to undo
+kitlint exit=0
+2026-12-07T08:14:53Z

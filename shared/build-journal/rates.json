@@ -1,0 +1,42 @@
+{
+  "schema": "backbar.rates/1",
+  "note": "Published per-token list prices, used to price a build session's tokens. A rate applies to a session on or after its in_effect_from date and before the next rate for the same model. Add a new entry when a price changes; never edit an old one.",
+  "rates": [
+    {
+      "model": "claude-opus-5-5",
+      "speed": "standard",
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 4.0,
+        "output": 20.0,
+        "cache_write_5m": 5.0,
+        "cache_write_1h": 8.0,
+        "cache_read": 0.2
+      },
+      "in_effect_from": "2026-11-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "read_on": "2026-12-07",
+        "how": "Anthropic Claude API reference, cached 2026-11-03, checked 2026-12-07: the model table bundled with Claude Code gives input $4 and output $20 per million tokens and cache reads $0.20, and its prompt-caching guide gives cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied. The live pricing page at the url above is still to be checked before publication."
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "speed": "standard",
+      "currency": "USD",
+      "per_million_tokens": {
+        "input": 2.0,
+        "output": 10.0,
+        "cache_write_5m": 2.5,
+        "cache_write_1h": 4.0,
+        "cache_read": 0.1
+      },
+      "in_effect_from": "2026-11-03",
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "read_on": "2026-12-08",
+        "how": "Anthropic Claude API reference, cached 2026-11-03, checked 2026-12-08: the model table bundled with Claude Code gives Claude Sonnet 5.5 at input $2 and output $10 per million tokens, with cache reads at $0.10; cache writes follow the prompt-caching guide at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date. The live pricing page at the url above is still to be checked before publication."
+      }
+    }
+  ]
+}

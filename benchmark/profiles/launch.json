@@ -1,0 +1,26 @@
+{
+  "description": "The launch mix: members read their bookings and requests, book boats (several at once for the same boat), report problems, and open and renew sessions, with static content. The paths follow the launch apps' briefs and are checked against each app's route list before a run.",
+  "virtual_users": 50,
+  "warmup": "2m",
+  "duration": "10m",
+  "think_seconds": [3, 10],
+  "max_error_share": 0.01,
+  "p95_limit_ms": 300,
+  "session_cookie": "__Host-session",
+  "apps": {
+    "bookings": {"base": "{target}"},
+    "requests": {"base": "{target}"},
+    "website": {"base": "{target}"},
+    "gateway": {"base": "{target}"}
+  },
+  "mix": [
+    {"kind": "read", "app": "bookings", "path": "/", "weight": 20},
+    {"kind": "read", "app": "bookings", "path": "/bookings/mine", "weight": 15},
+    {"kind": "read", "app": "requests", "path": "/", "weight": 10},
+    {"kind": "content", "app": "website", "path": "/", "weight": 15, "expect": [200, 304]},
+    {"kind": "booking", "app": "bookings", "path": "/bookings", "weight": 8, "body": {"boat": "dinghy-1", "slot": "2027-01-09T09:00"}},
+    {"kind": "write", "app": "requests", "path": "/requests", "weight": 6, "body": {"title": "Benchmark request {vu}-{iter}", "boat": "dinghy-2"}},
+    {"kind": "session", "app": "gateway", "path": "/api/verify", "weight": 10}
+  ],
+  "note": "provisional: the paths, body fields and the session cookie name are placeholders until the launch apps are built; a run is refused until each is checked against the app's route list (README.md, step 2)."
+}

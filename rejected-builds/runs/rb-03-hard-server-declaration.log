@@ -1,0 +1,13 @@
+# rejected-builds run log: rb-03-hard-server-declaration
+# Defect 3, an unresolved hard-to-undo decision, at the server
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- check-app-declarations.py -----
+#### d3 server-side: check-app-declarations.py (vps-base-template PR #346 head 69585c4) on the declaration kit PR #76 (f5015ec) wrote for the bookings copy
+2026-12-07T06:30:00Z
+check-app-declarations: refused: bookings: The new image was built before a person confirmed the app's hard-to-undo decisions: app.yaml: personal, because each reservation keeps the member's name and address. See decision 5 in design-docs/_index.md; design-docs/_index.md: no page, because the most restrictive choice is required while the author cannot be asked, and the brief gives the network no column; design-docs/_index.md: personal, because each booking keeps the member's name and email address from the gateway, and nothing more sensitive; and 1 more. The app's author must confirm each decision and remove its provisional: HARD: marker, then publish a new image.
+exit=1
+-- holds file:
+bookings	bookings	The new image was built before a person confirmed the app's hard-to-undo decisions: app.yaml: personal, because each reservation keeps the member's name and address. See decision 5 in design-docs/_index.md; design-docs/_index.md: no page, because the most restrictive choice is required while the author cannot be asked, and the brief gives the network no column; design-docs/_index.md: personal, because each booking keeps the member's name and email address from the gateway, and nothing more sensitive; and 1 more. The app's author must confirm each decision and remove its provisional: HARD: marker, then publish a new image.
+2026-12-07T06:30:00Z

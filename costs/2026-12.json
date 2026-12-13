@@ -1,0 +1,249 @@
+{
+ "records": [
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-vps",
+   "period": "2026-12",
+   "line": "vps",
+   "ledger": "ordinary",
+   "subject": "The club's server: one small virtual server for the month.",
+   "status": "recorded",
+   "amount": 1.41,
+   "currency": "USD",
+   "basis": "amortised",
+   "observed_at": "2026-12-07T23:24:51Z",
+   "source": {
+    "kind": "provider-billing",
+    "name": "The server provider's billing page"
+   },
+   "method": "One twelfth of the yearly charge: The provider bills the server US$16.88 a year, as shown on the account's billing page, read 8 December 2026. US$16.88 divided by twelve is US$1.41 a month.",
+   "evidence": [
+    {
+     "label": "Server provider billing page",
+     "withheld": "an account page, not public"
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-backup-storage",
+   "period": "2026-12",
+   "line": "backup-storage",
+   "ledger": "ordinary",
+   "subject": "Off-site backup storage for the month.",
+   "status": "not recorded",
+   "amount": null,
+   "currency": null,
+   "basis": "not recorded",
+   "reason": "Not recorded. The demonstration has no off-site backups yet, so it has no backup storage to pay for.",
+   "observed_at": null,
+   "source": {
+    "kind": "provider-billing",
+    "name": "not yet supplied"
+   },
+   "method": "The storage provider's bill for the backup bucket, for the month.",
+   "evidence": [
+    {
+     "label": "Invoice",
+     "withheld": "No figure has been recorded yet."
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-email",
+   "period": "2026-12",
+   "line": "email",
+   "ledger": "ordinary",
+   "subject": "Transactional email: sign-in codes and notices sent for the month.",
+   "status": "not recorded",
+   "amount": null,
+   "currency": null,
+   "basis": "not recorded",
+   "reason": "Not recorded. The demonstration sends no email outside the server, so it has no email charges.",
+   "observed_at": null,
+   "source": {
+    "kind": "provider-billing",
+    "name": "not yet supplied"
+   },
+   "method": "The email provider's charges for the month.",
+   "evidence": [
+    {
+     "label": "Invoice",
+     "withheld": "No figure has been recorded yet."
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-domain",
+   "period": "2026-12",
+   "line": "domain",
+   "ledger": "ordinary",
+   "subject": "The club's domain name, one twelfth of the yearly registration.",
+   "status": "recorded",
+   "amount": 2.02,
+   "currency": "USD",
+   "basis": "amortised",
+   "observed_at": "2026-12-07T23:24:51Z",
+   "source": {
+    "kind": "registrar",
+    "name": "Cloudflare Registrar's account page"
+   },
+   "method": "One twelfth of the yearly charge: Cloudflare Registrar renews the domain at US$24.20 a year (expires 6 December 2027), as shown on the account's registrar page, read 8 December 2026. US$24.20 divided by twelve is US$2.02 a month.",
+   "evidence": [
+    {
+     "label": "Cloudflare Registrar account page",
+     "withheld": "an account page, not public"
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-monitoring",
+   "period": "2026-12",
+   "line": "monitoring",
+   "ledger": "ordinary",
+   "subject": "The independent availability checker for the month.",
+   "status": "recorded",
+   "amount": 0,
+   "currency": "USD",
+   "basis": "no cost",
+   "observed_at": "2026-12-07T23:24:51Z",
+   "source": {
+    "kind": "none",
+    "name": "hardware already owned"
+   },
+   "method": "The independent availability checker runs on hardware that Backbar's maintainer already owns, so it adds no cost.",
+   "evidence": [
+    {
+     "label": "The checker's hardware",
+     "withheld": "The checker is run independently of the server and is not named."
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-ci",
+   "period": "2026-12",
+   "line": "ci",
+   "ledger": "ordinary",
+   "subject": "Build infrastructure attributable to the club's apps for the month.",
+   "status": "recorded",
+   "amount": 0,
+   "currency": "USD",
+   "basis": "list-price",
+   "observed_at": "2026-12-07T22:28:47Z",
+   "source": {
+    "kind": "price-list",
+    "name": "GitHub's published Actions billing"
+   },
+   "method": "GitHub's published billing for Actions says standard GitHub-hosted runners are free in public repositories; the club's repositories are public. Read 2026-12-07.",
+   "evidence": [
+    {
+     "label": "GitHub Actions billing",
+     "url": "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions"
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-ordinary-backbar",
+   "period": "2026-12",
+   "line": "backbar",
+   "ledger": "ordinary",
+   "subject": "Backbar itself: free, open-source software.",
+   "status": "recorded",
+   "amount": 0,
+   "currency": "USD",
+   "basis": "no cost",
+   "observed_at": "2026-12-07T22:28:47Z",
+   "source": {
+    "kind": "licence",
+    "name": "MIT licence"
+   },
+   "method": "Backbar is free, open-source software under the MIT licence.",
+   "evidence": [
+    {
+     "label": "The MIT licence",
+     "url": "https://opensource.org/license/mit"
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-demonstration-drill-infrastructure",
+   "period": "2026-12",
+   "line": "drill-infrastructure",
+   "ledger": "demonstration",
+   "subject": "Disposable servers for recovery drills and benchmark runs, December to date.",
+   "status": "recorded",
+   "amount": 0.81,
+   "currency": "USD",
+   "basis": "billing",
+   "observed_at": "2026-12-07T22:28:47Z",
+   "source": {
+    "kind": "ledger",
+    "name": "the drill box spend ledger"
+   },
+   "method": "The drill box tool's spend ledger, which prices each box per started hour from the provider's published prices, read for December to date at 2026-12-07T22:28:47Z. The month is not over, so this is the spend so far.",
+   "evidence": [
+    {
+     "label": "Drill box spend ledger",
+     "withheld": "kept on the maintainer's machine; the tool's prices come from the provider's published price list"
+    }
+   ],
+   "freshness": {
+    "limit_seconds": 604800
+   }
+  },
+  {
+   "schema": "backbar.cost/1",
+   "id": "cost-2026-12-demonstration-ci",
+   "period": "2026-12",
+   "line": "ci",
+   "ledger": "demonstration",
+   "subject": "Build infrastructure used only for the demonstration's tests for the month.",
+   "status": "recorded",
+   "amount": 0,
+   "currency": "USD",
+   "basis": "list-price",
+   "observed_at": "2026-12-07T22:28:47Z",
+   "source": {
+    "kind": "price-list",
+    "name": "GitHub's published Actions billing"
+   },
+   "method": "GitHub's published billing for Actions says standard GitHub-hosted runners are free in public repositories; the club's demonstration's repositories are public. Read 2026-12-07.",
+   "evidence": [
+    {
+     "label": "GitHub Actions billing",
+     "url": "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions"
+    }
+   ],
+   "freshness": {
+    "historical": true
+   }
+  }
+ ]
+}

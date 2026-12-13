@@ -1,0 +1,20 @@
+{
+  "case_id": "CRM-XXX",
+  "observed_at": null,
+  "candidate_commit": null,
+  "image_digests": {},
+  "runtime_versions": {},
+  "environment": null,
+  "fixture_hash": null,
+  "command": null,
+  "expected": null,
+  "actual": null,
+  "outcome": "not_checked",
+  "positive_control": null,
+  "negative_control": null,
+  "independent_oracle": null,
+  "log_path": null,
+  "log_sha256": null,
+  "limitations": null,
+  "next_action": null
+}

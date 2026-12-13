@@ -1,0 +1,28 @@
+# rejected-builds run log: rb-07-migration-deletes-records
+# Defect 7, a valid migration that destroys existing records
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/store/migrations/0003_new_season.sql b/internal/store/migrations/0003_new_season.sql
+new file mode 100644
+index 0000000..125c4c6
+--- /dev/null
++++ b/internal/store/migrations/0003_new_season.sql
+@@ -0,0 +1,4 @@
++-- Starts the new season with a clean inbox.
++DELETE FROM request_events;
++DELETE FROM internal_notes;
++DELETE FROM requests;
+
+----- go test and kitlint all -----
+#### d7c go test ./... and kitlint all (a valid migration that deletes every existing request)
+2026-12-07T06:31:48Z
+ok  	github.com/example-owner/requests/brand	0.295s
+ok  	github.com/example-owner/requests/cmd/server	0.533s
+ok  	github.com/example-owner/requests/internal/config	0.279s
+ok  	github.com/example-owner/requests/internal/store	0.339s
+ok  	github.com/example-owner/requests/internal/web	0.467s
+go test exit=0
+kitlint exit=0
+2026-12-07T06:31:53Z

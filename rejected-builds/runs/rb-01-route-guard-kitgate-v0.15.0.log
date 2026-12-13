@@ -1,0 +1,134 @@
+# rejected-builds run log: rb-01-route-guard-kitgate-v0.15.0
+# Defect 1, missing authorisation on a route, through kitgate v0.15.0
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/web/server.go b/internal/web/server.go
+index 9863d6c..f0a34c2 100644
+--- a/internal/web/server.go
++++ b/internal/web/server.go
+@@ -147,7 +147,7 @@ func (s *Server) Routes() *router.Router {
+ 	rt.HandleFunc("GET /admin/requests/{id}", access.Role(AdminRole), s.staffRequest)
+ 	rt.HandleFunc("POST /admin/requests/{id}/triage", access.Role(AdminRole), s.triage)
+ 	rt.HandleFunc("POST /admin/requests/{id}/notes", access.Role(AdminRole), s.addNote)
+-	rt.HandleFunc("GET /admin/report", access.Role(AdminRole), s.report)
++	rt.HandleFunc("GET /admin/report", access.Role("user"), s.report)
+ 	rt.HandleFunc("GET /admin/report.csv", access.Role(AdminRole), s.reportCSV)
+ 
+ 	s.devRoutes(rt)
+
+----- kitgate -----
+#### d1 kitgate v0.15.0 (the report route opened to every member), matrix with its Route column
+2026-12-07T08:15:06Z
+kitgate: this run's Compose project is kitgate-46662-4cec66
+kitgate: comparing each route's level with design-docs/access-matrix.md
+kitgate: rendering the snippet with the scaffold's route renderer
+kitgate: starting Caddy, the gateway and rejected-d1-v015:local
+kitgate: the app does not report checking the gateway's signed identity, so its kit predates the check, and kitgate tests it on its identity headers alone
+kitgate: testing as anonymous
+kitgate: signing in as the gateway's administrator to give the app's roles
+kitgate: signing in as holder of admin (admin-holder@example.invalid)
+kitgate: signing in as holder of user (user-holder@example.invalid)
+kitgate: signing in as signed in with no role in the app (outsider@example.invalid)
+kitgate: the gateway mails no code to signed in with no role in the app, who holds no role, so they cannot sign in
+
+--- auth log (last 21 lines) ---
+2026/12/07 08:15:13 store: schema 1
+2026/12/07 08:15:13 authz: no domain group with a domain holds an app role: only the administrators in ADMIN_EMAILS and people who hold an app role through a list or a person assignment can sign in
+2026/12/07 08:15:13 TOTP_SETUP_CODE is set and no administrator has an authenticator, so the gateway will accept it once at the admin door.
+2026/12/07 08:15:13 signed identity: /verify signs Remote-Assertion with key YPJjl-dIoz4fAUfR86oDsKU4v11zfswRSVe3MAEYsMg, which /etc/vps-auth/signing-keys.pub lists
+2026/12/07 08:15:13 listening on :8080 (email backend: log, totp: true)
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "admin" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "admin" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "admin" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "admin" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 warning: refusing a guard for app "requests" role "user" on "requests.e2e.test": the path has a dot segment
+2026/12/07 08:15:18 [email:log] to=boss@admins.example subject="54278143 is your sign-in code" text="Your sign-in code\n\n54278143\n\nThis code expires at 8:25 am.\n\nEnter this code only at auth.e2e.test to finish signing in.\n\nThe code was requested at 8:15 am.\n\nIf you did not request it, you can ignore this email, because nobody can sign in without the code.\n" otp_token="\"54278143\"; origin=\"https://auth.e2e.test\""
+2026/12/07 08:15:19 [email:log] to=boss@admins.example subject="An authenticator has been set up for your account" text="An authenticator app was set up for your account at auth.e2e.test on 7 December 2026 at 8:15 am.\n\nIf you set up this authenticator, there is nothing more to do.\n\nIf you did not set it up, contact another administrator at once, so that they can remove the authenticator and end your sessions.\n\nAdmin 2FA: https://auth.e2e.test/admin/totp\n"
+2026/12/07 08:15:19 [email:log] to=admin-holder@example.invalid subject="89788138 is your sign-in code" text="Your sign-in code\n\n89788138\n\nThis code expires at 8:25 am.\n\nEnter this code only at auth.e2e.test to finish signing in.\n\nThe code was requested at 8:15 am.\n\nIf you did not request it, you can ignore this email, because nobody can sign in without the code.\n" otp_token="\"89788138\"; origin=\"https://auth.e2e.test\""
+2026/12/07 08:15:20 [email:log] to=user-holder@example.invalid subject="36942143 is your sign-in code" text="Your sign-in code\n\n36942143\n\nThis code expires at 8:25 am.\n\nEnter this code only at auth.e2e.test to finish signing in.\n\nThe code was requested at 8:15 am.\n\nIf you did not request it, you can ignore this email, because nobody can sign in without the code.\n" otp_token="\"36942143\"; origin=\"https://auth.e2e.test\""
+
+--- caddy log (last 27 lines) ---
+{"level":"info","ts":1796631316.3641093,"msg":"maxprocs: Leaving GOMAXPROCS=8: CPU quota undefined"}
+{"level":"info","ts":1796631316.3641915,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":7487793561,"previous":9223372036854775807}
+{"level":"info","ts":1796631316.3641958,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+{"level":"warn","ts":1796631316.3641975,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+{"level":"info","ts":1796631316.3641984,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1796631316.3642006,"logger":"admin","msg":"admin endpoint disabled"}
+{"level":"info","ts":1796631316.3645017,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x47e8ef5d5e80"}
+{"level":"info","ts":1796631316.3768752,"logger":"http.auto_https","msg":"server is listening only on the HTTPS port but has no TLS connection policies; adding one to enable TLS","server_name":"srv0","https_port":443}
+{"level":"info","ts":1796631316.376955,"logger":"http.auto_https","msg":"automatic HTTP->HTTPS redirects are disabled","server_name":"srv0"}
+{"level":"info","ts":1796631316.3848681,"logger":"pki.ca.local","msg":"root certificate trust store installation disabled; unconfigured clients may show warnings","path":"storage:pki/authorities/local/root.crt"}
+{"level":"info","ts":1796631316.390934,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+{"level":"info","ts":1796631316.39154,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1796631316.3915584,"logger":"http","msg":"enabling automatic TLS certificate management","domains":["requests.e2e.test","auth.e2e.test"]}
+{"level":"info","ts":1796631316.3920066,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+{"level":"info","ts":1796631316.3920145,"msg":"serving initial configuration"}
+{"level":"info","ts":1796631316.3958654,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+{"level":"info","ts":1796631316.3961995,"logger":"tls.obtain","msg":"acquiring lock","identifier":"requests.e2e.test"}
+{"level":"info","ts":1796631316.396851,"logger":"tls.obtain","msg":"acquiring lock","identifier":"auth.e2e.test"}
+{"level":"info","ts":1796631316.3974068,"logger":"tls.obtain","msg":"lock acquired","identifier":"requests.e2e.test"}
+{"level":"info","ts":1796631316.3974423,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"requests.e2e.test"}
+{"level":"info","ts":1796631316.3976798,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1796631316.3979309,"logger":"tls.obtain","msg":"lock acquired","identifier":"auth.e2e.test"}
+{"level":"info","ts":1796631316.3979607,"logger":"tls.obtain","msg":"obtaining certificate","identifier":"auth.e2e.test"}
+{"level":"info","ts":1796631316.424019,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"auth.e2e.test","issuer":"local"}
+{"level":"info","ts":1796631316.4240687,"logger":"tls.obtain","msg":"releasing lock","identifier":"auth.e2e.test"}
+{"level":"info","ts":1796631316.4243205,"logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"requests.e2e.test","issuer":"local"}
+{"level":"info","ts":1796631316.4243495,"logger":"tls.obtain","msg":"releasing lock","identifier":"requests.e2e.test"}
+
+--- requests log (last 40 lines) ---
+{"time":"2026-12-07T08:15:18.388841512Z","level":"INFO","msg":"activated by the first request"}
+{"time":"2026-12-07T08:15:18.388881387Z","level":"INFO","msg":"request","method":"GET","route":"GET /brand/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:18.401602096Z","level":"INFO","msg":"lease acquired","lease":"snapshot","holder":"ba632f86b162-2df92bc017d0db32"}
+{"time":"2026-12-07T08:15:18.406721512Z","level":"INFO","msg":"request","method":"GET","route":"GET /privacy","status":200,"ms":1}
+{"time":"2026-12-07T08:15:18.462548221Z","level":"INFO","msg":"request","method":"GET","route":"GET /static/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:18.464143262Z","level":"INFO","msg":"request","method":"GET","route":"GET /{$}","status":200,"ms":0}
+{"time":"2026-12-07T08:15:19.964048305Z","level":"INFO","msg":"request","method":"GET","route":"GET /admin/report","status":200,"ms":1}
+{"time":"2026-12-07T08:15:19.992706513Z","level":"INFO","msg":"request","method":"GET","route":"GET /admin/report.csv","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.001168346Z","level":"INFO","msg":"request","method":"GET","route":"GET /admin/requests/{id}","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.005497763Z","level":"INFO","msg":"request","method":"POST","route":"POST /admin/requests/{id}/notes","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.009484721Z","level":"INFO","msg":"request","method":"POST","route":"POST /admin/requests/{id}/notes","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.02299518Z","level":"INFO","msg":"request","method":"POST","route":"POST /admin/requests/{id}/triage","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.027483805Z","level":"INFO","msg":"request","method":"POST","route":"POST /admin/requests/{id}/triage","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.058611263Z","level":"INFO","msg":"request","method":"GET","route":"GET /brand/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.07472643Z","level":"INFO","msg":"request","method":"GET","route":"GET /privacy","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.088841013Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests","status":200,"ms":1}
+{"time":"2026-12-07T08:15:20.097599596Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests","status":422,"ms":0}
+{"time":"2026-12-07T08:15:20.107249055Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.113538638Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests/new","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.116888721Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests/{id}","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.121160138Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/comments","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.124764846Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/comments","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.127096971Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/confirm","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.129752763Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/confirm","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.131543971Z","level":"INFO","msg":"request","method":"GET","route":"GET /static/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.13269618Z","level":"INFO","msg":"request","method":"GET","route":"GET /{$}","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.899407638Z","level":"INFO","msg":"request","method":"GET","route":"GET /admin/report","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.929895763Z","level":"INFO","msg":"request","method":"GET","route":"GET /brand/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.942572722Z","level":"INFO","msg":"request","method":"GET","route":"GET /privacy","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.945271514Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.949220639Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests","status":422,"ms":0}
+{"time":"2026-12-07T08:15:20.954514805Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.96051993Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests/new","status":200,"ms":0}
+{"time":"2026-12-07T08:15:20.963367264Z","level":"INFO","msg":"request","method":"GET","route":"GET /requests/{id}","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.966111389Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/comments","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.969376722Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/comments","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.971422097Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/confirm","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.973759597Z","level":"INFO","msg":"request","method":"POST","route":"POST /requests/{id}/confirm","status":403,"ms":0}
+{"time":"2026-12-07T08:15:20.975153139Z","level":"INFO","msg":"request","method":"GET","route":"GET /static/","status":404,"ms":0}
+{"time":"2026-12-07T08:15:20.981336389Z","level":"INFO","msg":"request","method":"GET","route":"GET /{$}","status":200,"ms":0}
+
+140 checks, 1 failed
+FAIL route and matrix disagree: GET /admin/report is declared role user, which admits Owner and Another person, but the matrix refuses them on `request.report`; declare it role admin
+exit status 1
+exit=1
+2026-12-07T08:15:38Z

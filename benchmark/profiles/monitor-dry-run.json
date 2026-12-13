@@ -1,0 +1,18 @@
+{
+  "description": "A dry run of the script against Monitor's public pages and API only, with no sign-in and no writes. It proves the script and the record conversion, and measures nothing about the club's apps.",
+  "virtual_users": 5,
+  "warmup": "10s",
+  "duration": "30s",
+  "think_seconds": [1, 3],
+  "max_error_share": 0.01,
+  "p95_limit_ms": 500,
+  "session_cookie": "session",
+  "apps": {"monitor": {}},
+  "mix": [
+    {"kind": "read", "app": "monitor", "path": "/monitor/", "weight": 4, "contains": "The server, as measured"},
+    {"kind": "read", "app": "monitor", "path": "/monitor/services/", "weight": 2},
+    {"kind": "read", "app": "monitor", "path": "/monitor/costs/", "weight": 1},
+    {"kind": "read", "app": "monitor", "path": "/api/monitor/v1/summary", "weight": 3},
+    {"kind": "content", "app": "monitor", "path": "/static/app.css", "weight": 2, "expect": [200, 304]}
+  ]
+}

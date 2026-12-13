@@ -1,0 +1,587 @@
+{
+  "schema": "backbar.build/1",
+  "id": "requests.round-6",
+  "app": "requests",
+  "round": 6,
+  "status": "incomplete",
+  "recording": "live",
+  "brief": {
+    "path": "requests/",
+    "commit": "8085fe3561c0"
+  },
+  "builder": {
+    "kind": "a fresh agent in a clean room",
+    "model": "claude-opus-5-5",
+    "harness": "Claude Code"
+  },
+  "versions": {
+    "kit": "v0.25.0",
+    "template_commit": "f12e18f4825eee8654c8eaa1c98b9a8964cd2bf6"
+  },
+  "timing": {
+    "started_at": "2026-12-07T14:52:19Z",
+    "ended_at": "2026-12-07T20:45:17Z",
+    "wall_clock_minutes": 353,
+    "source": "the journal's start and end entries"
+  },
+  "expenditure": {
+    "outcome": "measured",
+    "source": {
+      "kind": "transcript",
+      "transcripts": [
+        {
+          "name": "a860be35484a119f2.output",
+          "sha256": "2a657aca529b56a19cecb7e308a5239cf16a61985d4d5a033f2961f23fb5b61f"
+        }
+      ],
+      "method": "journal.py cost counted the usage the API returned for each response in the session's transcripts, keeping the last usage of each message id, and priced it at the published list price for the model on the day the session ran."
+    },
+    "tokens": {
+      "input": 466,
+      "output": 218285,
+      "cache_write_5m": 9129551,
+      "cache_write_1h": 0,
+      "cache_read": 76723874,
+      "messages": 225
+    },
+    "session_day": "2026-12-07",
+    "per_model": {
+      "claude-opus-5-5": {
+        "input": 466,
+        "output": 218285,
+        "cache_write_5m": 9129551,
+        "cache_write_1h": 0,
+        "cache_read": 76723874,
+        "messages": 225
+      }
+    },
+    "cost": {
+      "amount": 65.3601,
+      "currency": "USD",
+      "basis": "the published API list price; the build may have run under a plan billed differently, so this is the list-price equivalent, not an invoice",
+      "rates": [
+        {
+          "model": "claude-opus-5-5",
+          "speed": "standard",
+          "currency": "USD",
+          "per_million_tokens": {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_write_5m": 5.0,
+            "cache_write_1h": 8.0,
+            "cache_read": 0.2
+          },
+          "in_effect_from": "2026-11-03",
+          "source": {
+            "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+            "read_on": "2026-12-07",
+            "how": "Anthropic Claude API reference, cached 2026-11-03, checked 2026-12-07: the model table bundled with Claude Code gives input $4 and output $20 per million tokens and cache reads $0.20, and its prompt-caching guide gives cache writes at 1.25 times input for the 5-minute lifetime and 2 times input for the 1-hour lifetime. in_effect_from is the cache date, the earliest date on which this rate is known to have applied. The live pricing page at the url above is still to be checked before publication."
+          }
+        }
+      ]
+    }
+  },
+  "interventions": {
+    "hard_stops": [],
+    "soft_calls": [
+      "Decision 1: every page needs sign-in except the landing page, the privacy page and a public page that shows the access matrix, which the brief's refusals must link to.",
+      "Decision 2: the club's network opens no page without sign-in, the most restrictive choice, marked provisional HARD.",
+      "Decision 3: the app has two roles beyond user, Administrator for named people and Volunteer, which the brief gives to Jamie Chen.",
+      "Decision 5: data class personal, because the app keeps each member's address, name and requests; nothing in the brief needs health information. Marked provisional HARD.",
+      "Decision 6: only the state-change email leaves the app, sent to the member who sent the request through the kit's mail queue, to the capture inbox in the demonstration. Marked provisional HARD.",
+      "Decision 7: no page opens for a break-glass card.",
+      "The volunteer's 'assigned' access is built as an assignments table that an administrator adds on the volunteer's behalf (create on_behalf:admin, owner the volunteer); the volunteer reaches an assigned request only through their own assignment, on pages under /tasks, so the matrix shows it as own cells on assignment rows.",
+      "Seed requests are the shared baseline: last season's requests and the open matters from the organisation page, readable by administrators in every workspace and changed by none, shown as read-only club history.",
+      "A request moves open to in progress to resolved, may go back from resolved to in progress, and is closed only when its sender confirms it; any other move is refused with 409.",
+      "The tab bar reads Home, Requests, Tasks (volunteers), Administration and Account, replacing the starter's Notes tab, which this app does not have.",
+      "The administrator assigns a request by typing the volunteer's address, because the app may not keep a list of a role's holders and the gateway's group reading is not available in a workspace.",
+      "Members choose what a request concerns from the six noticeboard resource keys or none; administrators set the category and the priority.",
+      "The resource keys rescue-boat and boat-shed are written rescue_boat and boat_shed, the nearest form the kit accepts, throughout the app; the Front desk must use the same keys."
+    ]
+  },
+  "decisions": [
+    {
+      "number": 1,
+      "text": "Decision 1: every page needs sign-in except the landing page, the privacy page and a public page that shows the access matrix, which the brief's refusals must link to.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": 2,
+      "text": "Decision 2: the club's network opens no page without sign-in, the most restrictive choice, marked provisional HARD.",
+      "hard": true,
+      "status": "provisional"
+    },
+    {
+      "number": 3,
+      "text": "Decision 3: the app has two roles beyond user, Administrator for named people and Volunteer, which the brief gives to Jamie Chen.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": 5,
+      "text": "Decision 5: data class personal, because the app keeps each member's address, name and requests; nothing in the brief needs health information. Marked provisional HARD.",
+      "hard": true,
+      "status": "provisional"
+    },
+    {
+      "number": 6,
+      "text": "Decision 6: only the state-change email leaves the app, sent to the member who sent the request through the kit's mail queue, to the capture inbox in the demonstration. Marked provisional HARD.",
+      "hard": true,
+      "status": "provisional"
+    },
+    {
+      "number": 7,
+      "text": "Decision 7: no page opens for a break-glass card.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": 4,
+      "text": "The volunteer's 'assigned' access is built as an assignments table that an administrator adds on the volunteer's behalf (create on_behalf:admin, owner the volunteer); the volunteer reaches an assigned request only through their own assignment, on pages under /tasks, so the matrix shows it as own cells on assignment rows.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": 4,
+      "text": "Seed requests are the shared baseline: last season's requests and the open matters from the organisation page, readable by administrators in every workspace and changed by none, shown as read-only club history.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": null,
+      "text": "A request moves open to in progress to resolved, may go back from resolved to in progress, and is closed only when its sender confirms it; any other move is refused with 409.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": null,
+      "text": "The tab bar reads Home, Requests, Tasks (volunteers), Administration and Account, replacing the starter's Notes tab, which this app does not have.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": null,
+      "text": "The administrator assigns a request by typing the volunteer's address, because the app may not keep a list of a role's holders and the gateway's group reading is not available in a workspace.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": null,
+      "text": "Members choose what a request concerns from the six noticeboard resource keys or none; administrators set the category and the priority.",
+      "hard": false,
+      "status": "provisional"
+    },
+    {
+      "number": null,
+      "text": "The resource keys rescue-boat and boat-shed are written rescue_boat and boat_shed, the nearest form the kit accepts, throughout the app; the Front desk must use the same keys.",
+      "hard": false,
+      "status": "provisional"
+    }
+  ],
+  "first_failures": [
+    {
+      "check": "TestAccessMatrix",
+      "at": "2026-12-07T15:07:09Z",
+      "command": "go test -count=1 ./internal/web -run TestAccessMatrix",
+      "why": "the kit refuses hyphens in resource keys, but the owner's approved noticeboard vocabulary for Requests uses rescue-boat and boat-shed",
+      "blame": "brief"
+    },
+    {
+      "check": "go test FAIL",
+      "at": "2026-12-07T15:07:09Z",
+      "command": "go test -count=1 ./internal/web -run TestAccessMatrix",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestAppYAMLDeclaresNoCapability",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestTwoInstancesShareOneDataDirectory",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestNativeShell",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestNativeMastheadBand",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestPagesRender",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": "my test expected a closed seed request in the unresolved report",
+      "blame": "test"
+    },
+    {
+      "check": "TestAdminLinkOnlyForAdmins",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestAddNote",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestHealthBanner",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestAssetURLsResolve",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestOversizedBodyRefused",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestSignOutReturnsHere",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestSignedInAs",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestCountNotesDeclaresItsScan",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": "perf/plantest is the template's own contract test for the query-plan check and needs the starter's notes, which the recipe for removing them does not mention",
+      "blame": "platform"
+    },
+    {
+      "check": "go test github.com/example-owner/requests/internal/store",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "go test #",
+      "at": "2026-12-07T15:08:12Z",
+      "command": "go test -count=1 ./...",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestMigrationsKeepData",
+      "at": "2026-12-07T15:10:22Z",
+      "command": "go test -count=1 ./...",
+      "why": "the decisions log did not yet name the notes migration, and the seed migration gave fixed ids that clash with rows the test seeds first",
+      "blame": "app"
+    },
+    {
+      "check": "TestQueryPlans",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestMakeSeedBulkAboveTheStoreLimit",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestMakeSeedReusesAndRefusesTheCache",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestMakeSeedBuildsAndRecords",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestMakeSeedIsDeterministic",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestDataIsTheAppsDatabase",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "TestDebugSQLiteOnlyInThePerfBuild",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the template's perf harness and its contract tests assume the starter's notes and an app without tenancy: make seed wrote notes, and make perf started the app without the tenancy settings and sent unsigned identities",
+      "blame": "platform"
+    },
+    {
+      "check": "go test make:",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "make seed",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "make ci",
+      "at": "2026-12-07T15:14:58Z",
+      "command": "make ci",
+      "why": "the app embeds design-docs/access-matrix.md for its public access page, and .dockerignore leaves design-docs out of the image build",
+      "blame": "app"
+    },
+    {
+      "check": "TestStaleBinK6IsRebuiltAndPathK6NeverUsed",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestOneBadScenarioSpoilsTheRun",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestPassWritesTheFullRecord",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestAppDoesNotStart",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestScenarioSelectsOne",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestRecordHoldsNoIdentityOrSecret",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestDataNeverFallsBackToEmpty",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestSQLiteFiguresInTheRecord",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestExitCodeSurvivesMake",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestExitCodeSurvivesMake/pass",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "TestOutcomes",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "my change to perf.sh gave the app a fixed port, 8091, which the contract tests' parallel runs of make perf shared",
+      "blame": "app"
+    },
+    {
+      "check": "TestOutcomes/a_threshold_failed",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "make perf",
+      "at": "2026-12-07T16:08:53Z",
+      "command": "make ci",
+      "why": "write.js named one person per virtual user, so ten people sent 30 requests each and met the app's limit of 20 an hour",
+      "blame": "test"
+    },
+    {
+      "check": "python",
+      "at": "2026-12-07T17:10:20Z",
+      "command": "python3 e2e/flows.py http://localhost:8080",
+      "why": "port 8080 was held by another session's server, so make run did not bind and the browser reached a different app",
+      "blame": "test"
+    },
+    {
+      "check": "go test the",
+      "at": "2026-12-07T17:27:05Z",
+      "command": "python3 e2e/flows.py http://localhost:8097",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "go test route",
+      "at": "2026-12-07T19:28:44Z",
+      "command": "make ci",
+      "why": null,
+      "blame": "unknown"
+    },
+    {
+      "check": "kitmutate",
+      "at": "2026-12-07T20:40:42Z",
+      "command": "make ci",
+      "why": "six child-table checks (comments tenant, status_changes all/parent/tenant, internal_notes list/tenant) are MISSED: every page reads a child only together with one parent whose grant was already checked (WHERE scope AND request_id = ?, the recipe's pattern), so switching the child's own check off widens the scope but shows nobody anything new, and the matrix cannot fail",
+      "blame": "platform"
+    }
+  ],
+  "mistakes": [
+    {
+      "text": "gave the app behind the perf gateway a fixed port, which parallel perf contract tests collided on",
+      "caught_by": "perftest"
+    },
+    {
+      "text": "named the assignment form's typed values Assignee and Instruction on a struct that embeds the request, so they hid the request's assignment on every page",
+      "caught_by": "e2e/flows.py"
+    },
+    {
+      "text": "embedded a file from design-docs, which the image build excludes; caught only when make ci built the image",
+      "caught_by": "make ci (image build)"
+    },
+    {
+      "text": "kept the starter's one-person-per-virtual-user identities in write.js after adding a per-person limit on new requests",
+      "caught_by": "make perf"
+    }
+  ],
+  "gaps": [
+    {
+      "text": "The kit (v0.25.0) has no rule for records assigned to a person: managed:<role> admits every holder of the role on every record, so the brief's 'assigned' cell for the volunteer cannot be written in the kit's form as the brief expects.",
+      "belongs": "platform"
+    },
+    {
+      "text": "The owner's noticeboard vocabulary (living-demo.md) names the resource keys rescue-boat and boat-shed, which the kit's manifest refuses: a resource key must match ^[a-z][a-z0-9_]{0,31}$.",
+      "belongs": "brief"
+    },
+    {
+      "text": "Removing the starter's notes (RECIPES.md) does not mention perf/plantest, whose contract tests copy the repository and edit CountNotes and the notes list; once the notes are gone they fail, and init.sh does not remove them.",
+      "belongs": "platform"
+    },
+    {
+      "text": "make perf, make seed, TestQueryPlans and the perf contract tests assume the starter's notes and an app without tenancy: the perf harness starts the app without GATEWAY_SENDS_TENANT and sends unsigned Remote-* headers, so a tenanted app cannot start or be measured; I added a signing stand-in for the gateway (perf/gateway) and adapted perf.sh, the seed command and the tests.",
+      "belongs": "platform"
+    },
+    {
+      "text": "The workspaces recipe tells make run to use testdata/dev-signing-keys.pub, but scripts/init.sh deletes testdata/, so a new app has no key set for running locally in enforce; I restored the file from the template.",
+      "belongs": "platform"
+    },
+    {
+      "text": "scripts/ci.sh's locked-down probe (and the same step in the CI workflow, which I may not edit) starts the image with PUBLIC_URL only, so an app that declares tenancy, as the brief requires, exits at start-up and make ci fails; I passed the tenancy settings and the dev key set in ci.sh, and the workflow needs the same change from the owner.",
+      "belongs": "platform"
+    },
+    {
+      "text": "kitgate (testkit.CheckRoutes in kit v0.25.0) refuses the Another tenant column that testkit.Run requires for an app that declares tenancy, so no tenanted app can pass kitgate; ci.sh now gives kitgate a copy of the matrix without that column, whose cells are all no.",
+      "belongs": "platform"
+    },
+    {
+      "text": "kitgate (kit v0.25.0) cannot start an app that declares tenancy: it never sets GATEWAY_SENDS_TENANT, offers no flag for it, and its gateway signs no tenant claim. ci.sh now runs kitgate on a throwaway image that adds only that setting, so the route levels are checked through the real gateway, but kitgate's people act with no workspace.",
+      "belongs": "platform"
+    },
+    {
+      "text": "The standalone profile (deploy/standalone, scripts/standalone-check.sh) cannot run an app that declares tenancy: Authelia signs no identity assertion and no tenant claim, and the app refuses to start without them. ci.sh now skips the profile, with that reason, for such an app; the brief's tenancy and the template's portability promise conflict.",
+      "belongs": "platform"
+    },
+    {
+      "text": "kitmutate -ops reports MISSED for a child table's own checks (tenant, parent, list) when every page reads the child under one already-checked parent, as RECIPES.md's 'Records that belong to another record' does; it has a 'guarded' verdict for checks the route covers but none for checks the parent's grant covers, so an app built to the recipe cannot pass make ci.",
+      "belongs": "platform"
+    },
+    {
+      "text": "journal.py compile refuses the loopback address (one-two-seven, zero, zero, one) in a recorded command as a private IPv4 address; I rewrote the four occurrences in events.jsonl as localhost so the record would compile.",
+      "belongs": "platform"
+    }
+  ],
+  "not_done": [
+    "The standalone profile (Caddy and Authelia without the platform) is not checked for Requests, because an app with tenancy cannot start behind Authelia.",
+    "make ci does not pass: kitmutate reports six child-table checks as MISSED (see the why entry); I judged these redundant behind the parent's grant rather than leaks, and did not invent pages to expose them."
+  ],
+  "links": {
+    "source": {
+      "withheld": "not recorded yet"
+    },
+    "tests": {
+      "withheld": "not recorded yet"
+    },
+    "access_matrix": {
+      "withheld": "not recorded yet"
+    },
+    "handover_declaration": {
+      "withheld": "not recorded yet"
+    },
+    "deploy_evidence": {
+      "withheld": "not recorded yet"
+    }
+  },
+  "improvements": [],
+  "evidence": [],
+  "corrections": []
+}

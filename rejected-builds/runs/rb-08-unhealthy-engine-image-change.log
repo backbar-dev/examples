@@ -1,0 +1,43 @@
+# rejected-builds run log: rb-08-unhealthy-engine-image-change
+# Defect 8, an unhealthy release with a changed image, in the deploy engine's tests
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- go test -v -----
+#### vps-deployd engine tests (vps-base-template PR #295 head ce97367), deployd/internal/engine
+2026-12-07T06:32:15Z
+=== RUN   TestCrashWhileACandidateFails
+    crash_test.go:74: failing candidate: 10 crash points: begun planned prepare pulled validate validated activate relay:web:candidate-up relay:web:abandoned ended:failed
+=== RUN   TestCrashWhileACandidateFails/00-begun
+=== RUN   TestCrashWhileACandidateFails/01-planned
+=== RUN   TestCrashWhileACandidateFails/02-prepare
+=== RUN   TestCrashWhileACandidateFails/03-pulled
+=== RUN   TestCrashWhileACandidateFails/04-validate
+=== RUN   TestCrashWhileACandidateFails/05-validated
+=== RUN   TestCrashWhileACandidateFails/06-activate
+=== RUN   TestCrashWhileACandidateFails/07-relay-web-candidate-up
+=== RUN   TestCrashWhileACandidateFails/08-relay-web-abandoned
+=== RUN   TestCrashWhileACandidateFails/09-ended-failed
+--- PASS: TestCrashWhileACandidateFails (1.58s)
+    --- PASS: TestCrashWhileACandidateFails/00-begun (0.13s)
+    --- PASS: TestCrashWhileACandidateFails/01-planned (0.09s)
+    --- PASS: TestCrashWhileACandidateFails/02-prepare (0.13s)
+    --- PASS: TestCrashWhileACandidateFails/03-pulled (0.11s)
+    --- PASS: TestCrashWhileACandidateFails/04-validate (0.12s)
+    --- PASS: TestCrashWhileACandidateFails/05-validated (0.12s)
+    --- PASS: TestCrashWhileACandidateFails/06-activate (0.14s)
+    --- PASS: TestCrashWhileACandidateFails/07-relay-web-candidate-up (0.14s)
+    --- PASS: TestCrashWhileACandidateFails/08-relay-web-abandoned (0.38s)
+    --- PASS: TestCrashWhileACandidateFails/09-ended-failed (0.15s)
+=== RUN   TestCandidateNotReadyKeepsOld
+--- PASS: TestCandidateNotReadyKeepsOld (0.07s)
+=== RUN   TestCandidateServesWrongReleaseMovesCaddyBack
+--- PASS: TestCandidateServesWrongReleaseMovesCaddyBack (0.08s)
+=== RUN   TestVerifyFailureRollsBackWhenNoImageChanged
+--- PASS: TestVerifyFailureRollsBackWhenNoImageChanged (0.10s)
+=== RUN   TestVerifyFailureWithImageChangeStaysLive
+--- PASS: TestVerifyFailureWithImageChangeStaysLive (0.14s)
+PASS
+ok  	github.com/uppertoe/vps-base-template/deployd/internal/engine	2.301s
+exit=0
+2026-12-07T06:32:18Z

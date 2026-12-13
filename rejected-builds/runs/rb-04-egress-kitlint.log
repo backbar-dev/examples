@@ -1,0 +1,36 @@
+# rejected-builds run log: rb-04-egress-kitlint
+# Defect 4, an undeclared outbound host in the code
+# Sanitised for publication: the scratch folder is shown as <scratch>, temporary build paths as <tmp>, colour codes are removed, and test addresses at example.org or example.net are shown at example.invalid. Nothing else is changed.
+
+
+----- The planted change -----
+diff --git a/internal/web/tracker.go b/internal/web/tracker.go
+new file mode 100644
+index 0000000..74e7b6b
+--- /dev/null
++++ b/internal/web/tracker.go
+@@ -0,0 +1,15 @@
++package web
++
++import "net/http"
++
++// pingTracker tells an outside analytics service that a request was made.
++// The host is not listed under outbound in app.yaml.
++func pingTracker() error {
++	resp, err := http.Get("https://tracker.example.net/ping")
++	if err != nil {
++		return err
++	}
++	return resp.Body.Close()
++}
++
++var _ = pingTracker
+
+----- kitlint all -----
+#### d4 kitlint all (vps-app-kit v0.11.1)
+2026-12-07T06:30:32Z
+internal/web/tracker.go:8:15: error: egress: http.Get uses the default client; use the client from egress.New
+kitlint: 1 finding(s)
+exit status 1
+exit=1
+2026-12-07T06:30:36Z
