@@ -406,7 +406,7 @@ Each entry is a proposed defensive test against a synthetic Backbar fixture. Ups
 
 **Priority:** P0 · **Environment:** L/B · **Owner:** static/base
 
-**Upstream reference:** https://github.com/uppertoe/vps-static-site-template/blob/main/template-docs/the-leak-checks.md
+**Upstream reference:** https://github.com/backbar-dev/block/blob/main/template-docs/the-leak-checks.md
 
 **Existing evidence / scope:** Existing leak suite checks addresses/titles/seven-word runs; explicitly misses isolated short values. Backbar-derived finding.
 
