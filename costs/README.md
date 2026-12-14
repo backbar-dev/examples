@@ -28,3 +28,6 @@ To record a line, change its `status` to `recorded` and fill in `amount`,
 name and an evidence entry: the invoice's link, or `withheld` with a reason
 (an account document is not published). Keep the amount in the invoice's own
 currency. A later change to a recorded amount needs a `corrections` entry.
+
+The [design corrections table](design-corrections.md) records how much interface work
+remained after the first render of each demo.
