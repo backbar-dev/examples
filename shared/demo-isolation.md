@@ -1,5 +1,7 @@
 # Demonstration isolation
 
+provisional: Implementation update: read [current implementation guidance](current-implementation.md) before using the older API spellings or design assignments below. The quoted requirements remain unchanged.
+
 The owner's text below is copied from the specification, v0.3, sections 2 and 10, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`, which is background only: everything needed to build the app is in this folder and in `shared/`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
 
 ## Isolation and public access

@@ -29,6 +29,8 @@ The reference apps are also the platform's acceptance test. A fresh agent builds
 
 The briefs and the source stay private until launch. The agent sessions that build each app are recorded, mistakes included, and published with them. [docs/plan.md](docs/plan.md) sets out the milestones in the owner's order, and how the publishing works.
 
+provisional: Coordinator update, 11 December 2026: builders should read [current implementation guidance](shared/current-implementation.md) alongside their brief. It reconciles released API names and the later design plan without changing the original requirements.
+
 ## Where each part of the specification lives
 
 | Section of v0.3 | File |
