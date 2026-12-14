@@ -25,7 +25,7 @@ Nothing has been built into any app.
   the working prototype.
 - The prototypes are in [a/](a/), [b/](b/) and [c/](c/). They are static
   HTML built by `build.py` from the real Sailcloth and Chartroom tokens
-  (copied unchanged from vps-site-brands into `shared/`), with one script of
+  (copied unchanged from Label into `shared/`), with one script of
   about 2 KB. `render.py` takes the 21 screenshots in [shots/](shots/) with
   Playwright and reports any page that scrolls sideways; none does.
 - The host names (`signin.backbar.run`, `bookings.backbar.run`,
