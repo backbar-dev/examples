@@ -1,0 +1,29 @@
+name: CI
+
+# The engineering loop: every pull request runs "checks", which main
+# requires, and merges itself when they pass.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Evidence records and their validator
+        run: |
+          python3 -I evidence/validate.py costs/*.json
+          python3 -I -m unittest discover -s evidence -p 'test_*.py'
+      - name: Benchmark records
+        run: python3 -I -m unittest discover -s benchmark -p 'test_*.py'
+      - name: Build journal
+        run: python3 -I -m unittest discover -s shared/build-journal -p 'test_*.py'
