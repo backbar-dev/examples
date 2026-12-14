@@ -8,6 +8,8 @@ This repository holds the specifications for the Backbar reference collection: a
 
 The owner's text below is copied from the specification, v0.3, sections 1, 6 and 8, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is [docs/backbar-reference-applications-v0.3.md](../docs/backbar-reference-applications-v0.3.md). Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
 
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide examples` and `backbar guide engineering`.
+
 ## Purpose
 
 Demonstrate that a small organisation can operate a collection of useful, independently developed applications on inexpensive shared infrastructure. The reference environment should show conventional portable OCI software, shared identity, explicit authorisation, diverse visual design, automated maintenance, recovery and frequent safe deployment. It is a reference implementation and agent benchmark, not a production service for confidential or mission-critical information.
