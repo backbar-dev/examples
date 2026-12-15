@@ -17,14 +17,14 @@ Purpose: inherit engineering lessons from upstream incidents without inheriting 
 
 | Owner (current repository names) | Existing entry point / extension point |
 |---|---|
-| vps-base-template | `make security-lab`, `make security-lab-status`, `make security-lab-down`; `docs/security-lab.md` |
-| vps-base-template | `make containment` (disposable VM only); `scripts/containment/README.md`, `expected.tsv` |
-| vps-base-template | `bash backup/tests/integration/run_tests.sh` (Docker + restic); `ansible/roles/backup/files/test_sqlite_snapshot.py` |
-| vps-base-template | `ansible/roles/deploy-user/files/test_vps_deploy.sh`, `test_vps_deploy_probes.sh`, `test_vps_deploy_precheck.py`, `test_vps_release.sh` |
-| vps-scaffold-auth (Interlock) | `go test ./...`; `e2e/`, `internal/guardcontract/`, `internal/restoreguard/`, `docs/security-assumptions.md` |
-| vps-app-kit | `go test ./...`; `secure/secure_test.go`, `egress/egress_test.go`, `cmd/kitgate`, `cmd/kitcompat`, `cmd/kitmutate` |
-| vps-app-template | `internal/web/templates/layout.html`; application access matrix and `make ci` |
-| vps-static-site-template | `make check`; `testdata/cases/`, `template-docs/the-leak-checks.md` |
+| Machine | `make security-lab`, `make security-lab-status`, `make security-lab-down`; `docs/security-lab.md` |
+| Machine | `make containment` (disposable VM only); `scripts/containment/README.md`, `expected.tsv` |
+| Machine | `bash backup/tests/integration/run_tests.sh` (Docker + restic); `ansible/roles/backup/files/test_sqlite_snapshot.py` |
+| Machine | `ansible/roles/deploy-user/files/test_vps_deploy.sh`, `test_vps_deploy_probes.sh`, `test_vps_deploy_precheck.py`, `test_vps_release.sh` |
+| Interlock | `go test ./...`; `e2e/`, `internal/guardcontract/`, `internal/restoreguard/`, `docs/security-assumptions.md` |
+| Circuit | `go test ./...`; `secure/secure_test.go`, `egress/egress_test.go`, `cmd/kitgate`, `cmd/kitcompat`, `cmd/kitmutate` |
+| Gas | `internal/web/templates/layout.html`; application access matrix and `make ci` |
+| Block | `make check`; `testdata/cases/`, `template-docs/the-leak-checks.md` |
 
 Check each repository's own instructions and Makefile before running. The security lab uses loopback-only HTTPS and synthetic accounts with Mailpit; its generated status output gives the correct addresses and browser configuration. Do not disable certificate checking outside this lab. The containment harness is destructive to its own fixtures and must never be run on an occupied box.
 
@@ -47,11 +47,11 @@ A report must include observation timestamp, revision and image digests, fixture
 
 Tree object identifiers returned by GitHub during this review (not commit IDs; obtain actual commits at execution):
 
-- vps-base-template: `4222e0c1c45e6a61f11c703c7a43a0b72f6f7131`
-- vps-scaffold-auth: `148595d57468be4bea4ebe66945d6f4c7dd1215f`
-- vps-app-kit: `73c1bef93406c35990010cd3128619ee74db6787`
-- vps-app-template: `6b090ee25c74205d71c3fb94cc96bca99d96e08d`
-- vps-static-site-template: `f4e87da85a4a99fd0ce3eca1cb3ad72d9bcf1e00`
+- Machine: `4222e0c1c45e6a61f11c703c7a43a0b72f6f7131`
+- Interlock: `148595d57468be4bea4ebe66945d6f4c7dd1215f`
+- Circuit: `73c1bef93406c35990010cd3128619ee74db6787`
+- Gas: `6b090ee25c74205d71c3fb94cc96bca99d96e08d`
+- Block: `f4e87da85a4a99fd0ce3eca1cb3ad72d9bcf1e00`
 
 Selected current source files and upstream primary advisories were read. The package does not include reproduced upstream exploits or claim a line-by-line audit. No tests in this package were executed. Earlier multipart patch is separate evidence and should be rerun on the actual repository. GitHub write access was denied during the preceding review; this package is for local handover, not an open PR.
 

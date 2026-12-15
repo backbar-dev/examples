@@ -1,7 +1,7 @@
 # Brand pack token specification
 
 This is a proposal for version 2 of the brand pack contract
-(`vps-site-brands/CONTRACT.md`). Version 1 lets a pack set colours, a heading
+(`backbar-dev/label/CONTRACT.md`). Version 1 lets a pack set colours, a heading
 font, a header motif and section colours, and lets the app generator derive
 its own colours from five palette entries. Version 2 gives sites and apps one
 set of names, derives both modes properly, and lets a pack set type, corners,
@@ -34,7 +34,7 @@ colour:
   footer: band            # band, surface-2 or primary
 
 type:
-  heading: Source Serif 4     # served by vps-site-brands or shipped in fonts/
+  heading: Source Serif 4     # served by Label or shipped in fonts/
   body: Atkinson Hyperlegible Next
   figures: ""                 # optional monospaced face for codes and IDs
   body_size: 17               # 16 to 19
