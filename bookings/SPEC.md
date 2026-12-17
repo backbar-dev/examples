@@ -1,8 +1,6 @@
 # Bookings
 
-Everything needed to build this app is in this folder and in `shared/`. Any file in `docs/` is background for the owner and reviewers, and a builder does not need it.
-
-The owner's text below is copied from the specification, v0.3, section 4, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
+[Original brief](../docs/backbar-reference-applications-v0.3.md#01--bookings) · [Design](DESIGN.md) · [Acceptance](ACCEPTANCE.md) · [Access matrix](ACCESS-MATRIX.md)
 
 ## Brief (01)
 
@@ -14,13 +12,10 @@ The owner's text below is copied from the specification, v0.3, section 4, unchan
 
 ## Data scope
 
-The scope of each kind of data, from the table in section 10:
+The [original scope table](../docs/backbar-reference-applications-v0.3.md#shared-data-and-workspace-isolation) covers the following categories for this brief.
 
-| Data | Scope |
-|---|---|
-| Seed equipment, resources, club members and published content | Shared, read-only baseline |
-| Visitor reservations | Shared coarse availability projection; details private to owner and authorised same-workspace admin |
-
+- Seed equipment, resources, club members and published content
+- Visitor reservations
 
 ## Details for the build
 
@@ -45,7 +40,3 @@ These fill the remaining gaps, and await the owner's word:
 - **Noticeboard.** `booking.made` and `booking.cancelled`, with the booked resource's key.
 - **The challenge.** Jamie Chen cannot cancel Alex Morgan's booking; the refusal is clear, in plain words, and links to the app's access matrix page.
 - **Calendar.** A single booking can be downloaded as an `.ics` file. A subscription feed is not built.
-
-## Shared contracts
-
-The shared design contract, the testing contract and the demonstration's identity and isolation rules apply to this app. They are in [shared/](../shared/).

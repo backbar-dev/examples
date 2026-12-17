@@ -1,6 +1,8 @@
-# The living demonstration: what every club app does
+# Living demonstration decisions of 7 and 8 December 2026
 
-Everything needed to build an app is in its folder and in `shared/`. This page adds the living demonstration's requirements to every club app's brief. The owner decided the points marked "owner"; the points marked "decided" were settled by the demonstration's lead under the owner's delegation of demonstration decisions (7 and 8 December 2026), and are not provisional. Build them as written.
+These notes record the original demonstration. See the [owner’s document](../docs/living-demonstration-owner.md), [combined specification](../docs/living-demo-spec-v0.4.md) and [original application briefs](../docs/backbar-reference-applications-v0.3.md#4-application-briefs). The owner settled points marked “owner”. The demonstration lead settled those marked “decided” under the owner’s delegation.
+
+For an implemented app, check its own repository and matrix. For example, [Requests](https://github.com/backbar-dev/requests/blob/main/docs/DEMO.md#start-with-the-shared-club-database) now uses one database per club. Its [current matrix](../requests/ACCESS-MATRIX.md) explains how the demonstration shares fictional records. The workspace settings below belong to the earlier design.
 
 ## The three members of each visit
 

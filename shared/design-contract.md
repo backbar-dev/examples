@@ -1,12 +1,8 @@
 # Shared design and testing contract
 
-The owner's text below is copied from the specification, v0.3, sections 3 and 5, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`, which is background only: everything needed to build the app is in this folder and in `shared/`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
-
 ## Shared design contract
 
-Use the same club logo, account navigation, accessible focus/error patterns and local font assets. Permit application-specific typography, accents, density, navigation, layout and interactions. Colour is never the only status indicator. Target WCAG 2.2 AA, responsive mobile and desktop views, keyboard navigation and meaningful labels; verify rather than claim conformance. Use semantic HTML, progressive enhancement, htmx/Alpine where useful, no external frontend services. Include useful empty, error, loading and confirmation states. Avoid generic dashboard cards where a calendar, document, conversation or catalogue is more appropriate.
-
-Each brief below specifies member and administrator experiences. An administrator means an app-scoped role, unless otherwise stated. All permissions must be enforced server-side, including direct HTTP requests, exports and background tasks; hiding controls is not authorisation.
+Read the [original design requirements](../docs/backbar-reference-applications-v0.3.md#3-shared-design-contract) and the [living demonstration’s visual identity](../docs/living-demo-spec-v0.4.md#13-visual-identity). Each app’s `DESIGN.md` quotes its original visual direction. Follow the pack choice below for colours. Passages marked `provisional:` are proposals.
 
 ## The active identity
 
@@ -14,14 +10,14 @@ provisional: every app shows the active persona's display name in its account na
 
 ## The brand: Label
 
-The club's burgee logo and its Label pack are not published yet. Until they are, each app shows the club's name, "South Bay Sailing Club", as a text wordmark in its own heading font, with no logo image, and leaves `pack.name` empty in `brand/brand.yaml`. No app draws or downloads a substitute logo. [organisation.md](organisation.md) describes the burgee for when it is drawn.
+The owner assigned a pack by role on 7 December 2026. Linked names show where the implementation now differs. For an existing project, follow its own configuration.
 
-Decided by the owner on 7 December 2026: each app names the Label pack for its role. The packs are published in `github.com/uppertoe/vps-site-brands`, release `v0.3.0`, with the club's burgee as their logo, so an app on a pack shows the burgee rather than a text wordmark. Each app sets `pack.name` in `brand/brand.yaml` to its pack, `pack.module` to `github.com/uppertoe/vps-site-brands` and `pack.version` to `v0.3.0`, then runs `make pack` and `make generate`. A pack brings dark mode, the pack's faces, corners and material, and the native structure: the tab bar and account sheet read "Home", "Notes", "Administration", "Account" and "Close", and the tab bar's accessible name is "Sections", exactly as the owner approved them.
+Keep the club’s burgee and the fonts supplied by the pack. The approved Gas phone navigation labels are "Home", "Notes", "Administration", "Account" and "Close", with the accessible name "Sections".
 
-| App | Role | `pack.name` |
+| App | Role | Pack |
 |---|---|---|
 | Bookings | Members | `sailcloth` |
-| Requests | Members | `sailcloth` |
+| Requests | Members | [`chartroom`](https://github.com/backbar-dev/requests/blob/main/brand/brand.yaml) (originally `sailcloth`) |
 | Directory | Members | `sailcloth` |
 | Learning | Members | `sailcloth` |
 | Survey | Members, who answer it | `sailcloth` |
@@ -31,11 +27,28 @@ Decided by the owner on 7 December 2026: each app names the Label pack for its r
 | Register | Officers, who keep the equipment and its loans | `chartroom` |
 | Roster | Staff and officers | `chartroom` |
 | Approvals | The committee | `chartroom` |
-| Monitor | Operators | `datasheet` |
+| Monitor | Operators | [`helm`](https://github.com/backbar-dev/monitor/blob/main/brand/brand.yaml) (originally `datasheet`) |
 
-Handbook, a static site, names its pack in `site.yaml` as `brand.name: sailcloth` with `brand.module: github.com/uppertoe/vps-site-brands`, then runs `make access` and `make brands`; Block reads a version 2 pack from uppertoe/vps-static-site-template#16 onwards.
+Keep `harbour-glass` for the demonstration. The pack supplies the colours. Use the brief for the page structure, density, type hierarchy and the information each person needs.
 
-`harbour-glass` is for the demonstration only and no app is given it. A pack's colours replace the app's own palette, so the colours in each app's visual direction no longer reach the app; the rest of each visual direction (layout, density, typography choices within the pack, and the app's content) still applies.
+### Apply a pack
+
+Use [Label’s instructions](https://github.com/backbar-dev/label#naming-a-pack) and the project’s pinned version of `github.com/backbar-dev/label`.
+
+- In Gas, set `pack.name`, `pack.module` and `pack.version` in `brand/brand.yaml`. Run `make pack` and `make generate`. Check `brand/pack/SOURCE` against the choice before inspecting the page.
+- For Handbook in Block, use `brand.name: sailcloth` and `brand.module: github.com/backbar-dev/label` in `site.yaml` with the version in `go.mod`. Run `make access`, `make brands` and `make check`.
+
+### Choose a layout for the task
+
+Label’s working examples on `main` illustrate different starting points. Check which files your version contains.
+
+- For finding and changing a record, try [live search, edit and return](https://github.com/backbar-dev/label/tree/main/examples/records).
+- For inspecting a work before deciding, see [the Atlas collection](https://github.com/backbar-dev/label/tree/main/examples/collection).
+- For comparing measurements, see [the Helm readings](https://github.com/backbar-dev/label/tree/main/examples/readings).
+
+Use the [task review](https://github.com/backbar-dev/label/blob/main/design-docs/task-review.md) with the app’s own data. Try a narrow screen, a short window and a long page. Check that opening details leaves the list steady and that the keyboard reaches each field and footer link. Pin navigation only where it leaves room for the task.
+
+### Original proposals
 
 provisional: Register serves members as well as officers, and Approvals serves members who submit proposals as well as the committee. Each is given the pack of the people who use it most, the officers and the committee, because an app takes one pack.
 
@@ -58,18 +71,7 @@ provisional: Monitor's direction gives two colours and a cyan signal, so its fif
 
 ## Access matrix and testing contract
 
-Each application maintains an explicit access matrix in its specification and executable integration tests using actual router, middleware and SQLite. Include anonymous visitor, member A, member B, app admin, unrelated authenticated user and any special role. Test negative and direct endpoint cases, not just visible controls. Example for Bookings:
-
-| Action | Anonymous | Member A | Member B | Booking admin |
-|---|---|---|---|---|
-| View availability | Deny | Allow | Allow | Allow |
-| Create own reservation | Deny | Allow | Allow | Allow |
-| Read A's private details | Deny | Allow | Deny | Allow |
-| Cancel A's reservation | Deny | Allow | Deny | Allow |
-| Configure resources | Deny | Deny | Deny | Allow |
-| View utilisation report | Deny | Deny | Deny | Allow |
-
-Test cross-workspace isolation separately: even a demo administrator in workspace B must not access workspace A's private records, administrative overlays or mailbox. Explicitly approved public projections are the only exception. Include applicable ownership mutation tests, CSRF, unsafe redirects, rate limiting, file handling, export restrictions and validation. CI should exercise real gateway authentication as well as isolated handler tests. Never log OTPs or session tokens. Require reproducible seed data and reset tests.
+See [section 5 of the original specification](../docs/backbar-reference-applications-v0.3.md#5-access-matrix-and-testing-contract) for the complete testing contract and Bookings example. Each app’s `ACCEPTANCE.md` links to its own matrix. [Requests](../requests/ACCESS-MATRIX.md) records the change from the original workspace model to a shared set of fictional records.
 
 ## How the matrix is kept
 

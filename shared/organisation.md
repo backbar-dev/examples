@@ -1,18 +1,12 @@
 # The organisation
 
-The owner's text below is copied from the specification, v0.3, section 1, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`, which is background only: everything needed to build the app is in this folder and in `shared/`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
-
 ## The fictional club
 
-Use a fictional South Bay Sailing Club, with synthetic members, boats, equipment, courses and committee records. The club setting gives the applications a coherent reason to exist without restricting their applicability to other organisations. Each dynamic application is independently buildable and deployable using Gas (the dynamic application template) and Circuit; Handbook uses Block (the static website template). Label supplies the common organisational brand, not a compulsory page layout.
+The [collection brief](../docs/backbar-reference-applications-v0.3.md#1-purpose) introduces South Bay Sailing Club.
 
 ## Permanent fixtures
 
-The retention policy in section 10 treats the club's own fixtures as permanent:
-
-| Population or data | Policy |
-|---|---|
-| Fictional club fixtures and members | Permanent, versioned seed baseline |
+See the fictional club fixtures and members row of the [original retention policy](../docs/backbar-reference-applications-v0.3.md#retention-policy).
 
 ## The club as the seed baseline
 

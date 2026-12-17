@@ -1,8 +1,6 @@
 # Portal
 
-Everything needed to build this app is in this folder and in `shared/`. Any file in `docs/` is background for the owner and reviewers, and a builder does not need it.
-
-The owner's text below is copied from the specification, v0.3, section 4 and the sections named below, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
+[Original brief](../docs/backbar-reference-applications-v0.3.md#10--portal) · [Design](DESIGN.md) · [Acceptance](ACCEPTANCE.md) · [Access matrix](ACCESS-MATRIX.md)
 
 ## Brief (10)
 
@@ -15,12 +13,10 @@ The owner's text below is copied from the specification, v0.3, section 4 and the
 
 ## Data scope
 
-The scope of each kind of data, from the table in section 10:
+The [original scope table](../docs/backbar-reference-applications-v0.3.md#shared-data-and-workspace-isolation) covers the following categories for this brief.
 
-| Data | Scope |
-|---|---|
-| Administrator edits, roster changes, approvals, catalogue edits | Workspace-local overlay; never mutate another workspace or the baseline |
-| Public activity and metrics | Allowlisted event types and aggregate counts only; no free text, private record IDs or secret data |
+- Administrator edits, roster changes, approvals, catalogue edits
+- Public activity and metrics
 
 ## The demonstration experience (section 2)
 
@@ -62,7 +58,3 @@ Each app's card carries four links:
 - **Verification** opens the access matrix, the test results and the deployment evidence for the release that is running.
 
 A link that is not yet live is shown as not yet available, never hidden. The briefs and the source become public at launch.
-
-## Shared contracts
-
-The shared design contract, the testing contract and the demonstration's identity and isolation rules apply to this app. They are in [shared/](../shared/).
