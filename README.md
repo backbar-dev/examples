@@ -6,9 +6,7 @@ The specification is the owner's **Design specification · Draft 0.3 · 6 Decemb
 
 This repository holds the specifications for the Backbar reference collection: a set of small, independently deployed applications for a fictional South Bay Sailing Club. It holds specifications only. Each implementation lives in its own repository, and is built from its brief here.
 
-The owner's text below is copied from the specification, v0.3, sections 1, 6 and 8, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is [docs/backbar-reference-applications-v0.3.md](../docs/backbar-reference-applications-v0.3.md). Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
-
-Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide examples` and `backbar guide engineering`.
+The owner's text below is copied from the specification, v0.3, sections 1, 6 and 8, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is [docs/backbar-reference-applications-v0.3.md](docs/backbar-reference-applications-v0.3.md). Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
 
 ## Purpose
 
@@ -95,4 +93,4 @@ A visitor can open the dashboard, use the isolated mailbox to complete sign-in, 
 
 - Everything here is fictional. No real people, email addresses, organisations or places appear, and every address uses a reserved domain such as `demo.example.invalid`.
 - No credentials appear anywhere in this repository.
-- The repository is private. Commits carry `[skip ci]`, and checks run locally.
+- Run the [repository checks](AGENTS.md) before opening a pull request.
