@@ -1,8 +1,6 @@
 # Monitor
 
-Everything needed to build this app is in this folder and in `shared/`. Any file in `docs/` is background for the owner and reviewers, and a builder does not need it.
-
-The owner's text below is copied from the specification, v0.3, section 4 and the sections named below, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
+[Original brief](../docs/backbar-reference-applications-v0.3.md#11--observatory) · [Design](DESIGN.md) · [Acceptance](ACCEPTANCE.md) · [Access matrix](ACCESS-MATRIX.md)
 
 ## Brief (11)
 
@@ -17,11 +15,9 @@ The owner's text below is copied from the specification, v0.3, section 4 and the
 
 ## Data scope
 
-The scope of each kind of data, from the table in section 10:
+The [original scope table](../docs/backbar-reference-applications-v0.3.md#shared-data-and-workspace-isolation) covers the following categories for this brief.
 
-| Data | Scope |
-|---|---|
-| Public activity and metrics | Allowlisted event types and aggregate counts only; no free text, private record IDs or secret data |
+- Public activity and metrics
 
 ## Static homepage, live APIs and published assurance (section 9)
 
@@ -82,7 +78,3 @@ provisional: [shared/monitor-snapshot.md](../shared/monitor-snapshot.md) gives t
 
 - Monitor is served on its own subdomain, as every app is on its own host, and the Block site is on the apex domain. The homepage reads Monitor's public API across origins, so the API answers the homepage's origin with CORS for public, read-only requests and never with credentials.
 - Per-rule CIS results, backup age and release identifiers are all public, as well as the aggregate figures.
-
-## Shared contracts
-
-The shared design contract, the testing contract and the demonstration's identity and isolation rules apply to this app. They are in [shared/](../shared/).

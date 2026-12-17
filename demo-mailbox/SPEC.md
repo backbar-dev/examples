@@ -1,8 +1,6 @@
 # Demo mailbox
 
-Everything needed to build this app is in this folder and in `shared/`. Any file in `docs/` is background for the owner and reviewers, and a builder does not need it.
-
-The owner's text below is copied from the specification, v0.3, sections 2, 9 and 10, unchanged except that product names follow the owner's renaming of 2026-12-06. The source of record is the owner's v0.3 specification, `docs/backbar-reference-applications-v0.3.md`. Anything added that the owner did not write is marked `provisional:` and awaits the owner's word.
+[Original brief](../docs/backbar-reference-applications-v0.3.md#demo-mailbox) · [Design](DESIGN.md) · [Acceptance](ACCEPTANCE.md) · [Access matrix](ACCESS-MATRIX.md)
 
 ## The mailbox (section 2)
 
@@ -20,13 +18,12 @@ Block's JavaScript may fetch `/api/demo/v1/session` and `/api/demo/v1/messages` 
 
 ## Retention (section 10)
 
-| OTPs | Normal Interlock expiry and one-time verification; purge captured codes promptly |
-| Other captured mail | Bounded count, bytes and age; purge on eviction/reset |
+See the rows for OTPs and other captured mail in the [original retention policy](../docs/backbar-reference-applications-v0.3.md#retention-policy).
 
 ## Data scope
 
-| Data | Scope |
-|---|---|
-| Mail and OTPs | Workspace and persona scoped; no cross-visitor administrator access |
+The [original scope table](../docs/backbar-reference-applications-v0.3.md#shared-data-and-workspace-isolation) covers the following categories for this brief.
+
+- Mail and OTPs
 
 provisional: the mailbox is a Gas app beside the Portal, sharing its demo coordinator's database for workspace state but holding the captured mail itself. It receives mail on an internal SMTP listener from the gateway's demonstration build only, and has no outbound mail of its own.
