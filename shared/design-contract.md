@@ -73,4 +73,9 @@ Test cross-workspace isolation separately: even a demo administrator in workspac
 
 ## How the matrix is kept
 
-provisional: each app's ACCESS-MATRIX.md uses the kit's Markdown format, so the same file is the table the owner approves and the input the app's tests run (`testkit.Run`). The app copies it to `design-docs/access-matrix.md` in its own repository. The kit's mutation run (`kitmutate -ops`) then proves that the matrix would notice a missing check, including the workspace condition.
+provisional: an app's ACCESS-MATRIX.md records the people and actions
+from the brief. For an implemented app, link to its current table and
+executable tests. See [Requests](../requests/ACCESS-MATRIX.md). When
+building from a table here, map it to the app's routes and roles in
+`design-docs/access-matrix.md`. The Circuit mutation run
+(`kitmutate -ops`) checks whether the tests notice a missing check.
