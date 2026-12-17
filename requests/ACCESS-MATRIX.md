@@ -1,61 +1,35 @@
-# Requests: access matrix
+# Requests access matrix
 
-The matrix uses the kit's format (`testkit`), so the app's tests run it directly. The columns map onto the owner's identities as follows:
+Build for one club per installation. Each club has its own database.
+The [acceptance text](ACCEPTANCE.md) preserves the original isolation
+requirement. The shared demonstration now uses one set of fictional
+records. Changing personas changes who can act on those records.
 
-| Column in the matrix | Identity in the specification |
-|---|---|
-| Owner | Member A |
-| Another person | Member B |
-| Administrator | The application administrator |
-| Another tenant | An administrator in another visitor workspace (workspace B) |
-| Volunteer | Jamie Chen in the `volunteer` role (decided, 8 December 2026); `assigned` below means only requests assigned to them, which the builder expresses in the kit's form for a managed role |
-| Not signed in | The anonymous visitor |
-| Network | Not used by the demonstration; every cell reads no |
-| Break-glass card | Not used by the demonstration; every cell reads no |
+Use the [Requests access matrix](https://github.com/backbar-dev/requests/blob/main/design-docs/access-matrix.md)
+for the current routes, columns and provisional decisions. Its
+[integration tests](https://github.com/backbar-dev/requests/blob/main/internal/web/access_matrix_test.go)
+exercise the app. Keep the [original brief](SPEC.md) and the testing
+contract alongside those checks.
 
-provisional: the owner's "unrelated authenticated user" (signed in, but holding no role in this app) is refused by the gateway before the app sees the request, so the gateway end-to-end suite (`kitgate`) tests that column rather than this matrix.
+## People and tasks
 
-Circuit's tenancy is released, so the Another tenant column runs. Every cell in it reads no, because no page reaches another workspace's records.
+provisional: these cases summarise the brief. The volunteer role was
+decided on 8 December 2026.
 
-provisional: the owner has not given a matrix for this app. The rows below are derived from the member and administrator bullets in the brief, and await the owner's approval.
+- Member A submits a request, follows its progress and comments. Member B
+  cannot read that conversation or confirm the outcome for Member A.
+  Only the sender confirms a resolved request, even if the sender is an
+  administrator.
+- The club administrator works from the inbox, assigns requests and writes
+  internal notes. Check that those notes stay out of the member's thread.
+  South Bay shows the unresolved report on screen only. The proposed CSV
+  export is absent.
+- Jamie Chen is the volunteer. Try two maintenance requests, one assigned
+  to Jamie and one to somebody else. Jamie can read, comment on and move
+  the assigned request through its states. Assignment gives no access to
+  triage or internal notes.
+- Check unauthenticated visitors, network identities, cards and signed-in
+  people without a role separately. Preserve the gateway and Circuit
+  ownership mutation checks in the testing contract.
 
-| Action | Owner | Another person | Administrator | Another tenant | Not signed in | Network | Break-glass card |
-|---|---|---|---|---|---|---|---|
-| List requests `request.list` | own | own | yes | no | no | no | no |
-| Open a request, with its thread `request.read` | own | own | yes | no | no | no | no |
-| Submit a request `request.create` | yes | yes | yes | no | no | no | no |
-| Add a comment `comment.create` | own | own | yes | no | no | no | no |
-| Confirm that a resolved request is resolved `request.confirm` | own | own | own | no | no | no | no |
-| Assign, prioritise or categorise `request.triage` | no | no | yes | no | no | no | no |
-| Read internal notes `note.read` | no | no | yes | no | no | no | no |
-| Add an internal note `note.create` | no | no | yes | no | no | no | no |
-| Read the unresolved requests report `request.report` | no | no | yes | no | no | no | no |
-| Download the unresolved requests report as CSV `request.export` | no | no | yes | no | no | no | no |
-
-provisional: only the member who sent a request confirms its resolution. An administrator cannot confirm on a member's behalf, and confirms only the requests they sent themselves, which is why the Administrator cell reads own. The handler checks that the person confirming sent the request, beside the kit's check. The owner has not yet confirmed this rule.
-
-provisional: confirmation applies only to a resolved request. The test seeds the row's requests as resolved (`testkit.OnRecord(...).In("resolved")`), and the app's own tests check that an open or closed request cannot be confirmed.
-
-provisional: the comments and status changes in a request's thread, and the internal notes, belong to a request. The app declares them as child tables of `requests` (`child_of: requests` in `app.yaml`, from vps-app-kit#51). The thread is read with its request, so `request.read` covers it. Comments add no rules of their own. Internal notes add `read: role:admin` and `change: role:admin`, so a member never sees them, even on their own request. The comment and note rows are `testkit.CreateUnder` actions.
-
-provisional: the report is both a page and a CSV download, so each has its own row.
-
-The owner asks for Circuit ownership mutation testing here. The template's CI runs `kitmutate` on every pull request that changes the access rules, and `kitmutate -ops` weekly and on each release.
-
-## The volunteer's rows (decided, 8 December 2026)
-
-| Action | Volunteer |
-|---|---|
-| List requests `request.list` | assigned |
-| Open a request, with its thread `request.read` | assigned |
-| Add a comment `comment.create` | assigned |
-| Move a request through its states `request.progress` | assigned |
-| Submit a request `request.create` | yes |
-| Confirm that a resolved request is resolved `request.confirm` | own |
-| Assign, prioritise or categorise `request.triage` | no |
-| Read internal notes `note.read` | no |
-| Add an internal note `note.create` | no |
-| Read the unresolved requests report `request.report` | no |
-| Download the report as CSV `request.export` | no |
-
-The builder merges this column into the main table above, adding `request.progress` (Owner no, Another person no, Administrator yes, every other column no).
+The app marks the remaining provisional decisions in its matrix.
