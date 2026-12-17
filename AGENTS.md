@@ -1,3 +1,7 @@
 # Working in this repository
 
-Use the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for shared practices. If available, run `backbar guide examples`. Follow this repository’s checks and release rules.
+See the [Examples entry in the engineering handbook](https://github.com/backbar-dev/engineering#component-guides)
+or run `backbar guide examples` with Induction.
+
+Run the validation and test commands in the [checks job](.github/workflows/ci.yml)
+from the repository root.
